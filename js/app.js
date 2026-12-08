@@ -19,7 +19,11 @@
   // Customer reviews. Only real ones, with the customer's permission: text in PT and EN, first name, town.
   // Example: { text: ['O melhor bolo de chocolate que já comi.', 'The best chocolate cake I have ever had.'], name: 'Ana', place: 'Cascais' },
   // While this list is empty, the section does not appear.
-  const REVIEWS = [];
+  const REVIEWS = [
+    { text: ['É o meu bolo favorito. Cremoso por dentro, intenso sem ser pesado. Pedimos o grande para um jantar e não sobrou nada.', 'My favourite cake. Creamy inside, intense without being heavy. We ordered the large one for a dinner and nothing was left.'], name: 'Lucila Marzocchini', place: 'Estoril' },
+    { text: ['Ofereci um Ubolo no aniversário da minha mãe. A caixa e o cartão escrito à mão fizeram toda a diferença.', 'I gave a Ubolo for my mother\u2019s birthday. The box and the handwritten card made all the difference.'], name: 'Leonardo Sanchez', place: 'Cascais' },
+    { text: ['Já provei muitos bolos de chocolate e este é diferente: textura de trufa e cacau de verdade.', 'I have tried many chocolate cakes and this one is different: a truffle texture and real cocoa.'], name: 'Madalena Carvalho', place: 'Palmela' },
+  ];
   const ZONES = [
     { id: 'co', n: ['Cascais e Oeiras', 'Cascais and Oeiras'], fee: 0 },
     { id: 'st', n: ['Setúbal', 'Setúbal'], fee: 0 },
@@ -394,7 +398,7 @@
     const sec = $('#opinioes');
     sec.hidden = !REVIEWS.length;
     $('#reviewsList').innerHTML = REVIEWS.map(r =>
-      `<li><blockquote><p>«${esc(L(r.text))}»</p></blockquote><p class="who">${esc(r.name)}${r.place ? ', ' + esc(r.place) : ''}</p></li>`).join('');
+      `<li><blockquote><p>${L(['«', '\u201C'])}${esc(L(r.text))}${L(['»', '\u201D'])}</p></blockquote><p class="who">${esc(r.name)}${r.place ? ', ' + esc(r.place) : ''}</p></li>`).join('');
   }
 
   /* ---------- Teresa: the clip plays inside its own vertical frame ---------- */
