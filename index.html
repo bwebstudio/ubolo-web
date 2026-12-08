@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Ubolo Chocolate</title>
+<meta name="description" content="Bolo de chocolate trufado. A receita de Teresa Xavier. Pequeno, 8 fatias, 30 €. Grande, 16 fatias, 50 €. Encomendas com 48 h de antecedência.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="preload" as="image" type="image/webp" href="img/bolo-grande-1000.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,300..500;1,62.5..100,300..500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  // Motion is opt-in: without JS or with reduced motion, nothing animates and everything is visible.
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('motion');
+</script>
+</head>
+<body>
+<a class="skip" href="#loja" data-i18n="skip">Ir para a loja</a>
+
+<header class="site-header" id="hd">
+  <a class="logo" href="#top" aria-label="Ubolo Chocolate"><img src="img/logo.svg" alt="Ubolo Chocolate" width="74" height="80"></a>
+  <nav aria-label="Menu" data-i18n-aria="menu">
+    <a class="nav-link" href="#loja" data-i18n="navCake">O bolo</a>
+    <a class="nav-link" href="#oferecer" data-i18n="navGift">Oferecer</a>
+    <a class="nav-link" href="#teresa">Teresa</a>
+    <span class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </span>
+    <button type="button" class="cart-link" id="openCart"><span data-i18n="cart">Carrinho</span> (<span id="count">0</span>)</button>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 1. Loja: produto, formatos e compra numa só secção -->
+<section class="shop" id="loja" aria-labelledby="shopTitle">
+  <div class="shop-head">
+    <h1 id="shopTitle"><span class="h1-in" data-i18n="shopTitle">Bolo de chocolate trufado</span></h1>
+    <div class="shop-meta">
+      <p><span class="taste" data-i18n="taste">Intenso, cremoso e aveludado.</span><span class="by" data-i18n="byTeresa">A receita de Teresa Xavier</span><span class="lead" data-i18n="leadTime">Encomendas com 48 h de antecedência</span></p>
+      <a class="text-link" href="#entregas" data-i18n="seeDelivery">Ver entregas</a>
+    </div>
+  </div>
+
+  <!-- Provisional: both cakes come from one illustrative composition, split at the same scale.
+       Replace with separate photos of the Pequeno and the Grande on ivory once they exist. Diameters still to confirm. -->
+  <div class="products">
+    <article class="product" data-product="0">
+      <picture class="product-photo" data-cursor="cursorChoose" data-pick="0">
+        <source type="image/webp" srcset="img/bolo-pequeno-640.webp 640w, img/bolo-pequeno-1000.webp 1000w" sizes="(max-width: 700px) 50vw, 480px">
+        <img src="img/bolo-pequeno-1000.jpg" width="1000" height="560" fetchpriority="high" decoding="async" alt="Ubolo Pequeno num prato de vidro verde" data-i18n-alt="smallAlt">
+      </picture>
+      <h2 class="product-name" data-i18n="small">Pequeno</h2>
+      <p class="product-meta"><span data-i18n="slices8">8 fatias</span> · <span data-price="0"></span></p>
+      <button type="button" class="choose" data-choose="0" aria-controls="compra" aria-expanded="false"><span data-i18n="choose">Escolher</span><span class="sr"> <span data-i18n="small">Pequeno</span></span></button>
+    </article>
+    <article class="product" data-product="1">
+      <picture class="product-photo" data-cursor="cursorChoose" data-pick="1">
+        <source type="image/webp" srcset="img/bolo-grande-640.webp 640w, img/bolo-grande-1000.webp 1000w" sizes="(max-width: 700px) 50vw, 480px">
+        <img src="img/bolo-grande-1000.jpg" width="1000" height="560" fetchpriority="high" decoding="async" alt="Ubolo Grande num prato de vidro verde" data-i18n-alt="largeAlt">
+      </picture>
+      <h2 class="product-name" data-i18n="large">Grande</h2>
+      <p class="product-meta"><span data-i18n="slices16">16 fatias</span> · <span data-price="1"></span></p>
+      <button type="button" class="choose" data-choose="1" aria-controls="compra" aria-expanded="false"><span data-i18n="choose">Escolher</span><span class="sr"> <span data-i18n="large">Grande</span></span></button>
+    </article>
+  </div>
+
+  <!-- Shared configurator, opened by «Escolher» or by «Oferecer» -->
+  <div class="config" id="compra" aria-hidden="true" inert>
+    <div class="config-clip">
+      <form class="config-inner" id="buyForm" novalidate aria-labelledby="configTitle">
+        <div class="config-head">
+          <h2 id="configTitle" class="config-title"><span id="cfgName"></span></h2>
+          <button type="button" class="text-link" id="closeConfig" data-i18n="close">Fechar</button>
+        </div>
+        <div class="config-body">
+          <div class="config-options">
+            <fieldset class="sizes">
+              <legend data-i18n="sizeLegend">Tamanho</legend>
+              <label class="opt"><input type="radio" name="size" value="0"><span><span data-i18n="small">Pequeno</span> · <span data-i18n="slices8">8 fatias</span></span><span data-price="0"></span></label>
+              <label class="opt"><input type="radio" name="size" value="1" checked><span><span data-i18n="large">Grande</span> · <span data-i18n="slices16">16 fatias</span></span><span data-price="1"></span></label>
+            </fieldset>
+            <label class="check"><input type="checkbox" id="addFill"><span data-i18n="addFill">Adicionar recheio (+10 €)</span></label>
+            <fieldset class="fills" id="fills" hidden>
+              <legend class="sr" data-i18n="fillLegend">Recheio</legend>
+              <div class="fills-inner">
+                <div class="chips" id="fillChips"></div>
+                <!-- What each filling looks like: photos by Mário Cerdeira (session 3) -->
+                <figure class="fill-preview" id="fillPreview">
+                  <div class="fill-photo" id="fillPhotos"></div>
+                  <figcaption><span class="fp-name" id="fpName"></span><span class="fp-note" data-i18n="fillNote">Fotografia ilustrativa. A decoração pode variar.</span></figcaption>
+                </figure>
+              </div>
+            </fieldset>
+            <label class="check"><input type="checkbox" id="gift"><span data-i18n="isGift">É para oferecer</span></label>
+            <div class="dedication" id="dedWrap" hidden>
+              <label for="ded" data-i18n="dedLabel">Dedicatória para o cartão</label>
+              <textarea id="ded" maxlength="200" rows="3" aria-describedby="dedCount"></textarea>
+              <span class="hint" id="dedCount"></span>
+            </div>
+          </div>
+          <div class="config-total">
+            <p class="total"><span data-i18n="total">Total</span><strong id="price"></strong></p>
+            <button type="submit" class="btn btn-block" id="add" data-i18n="addToCart">Adicionar ao carrinho</button>
+            <p class="config-notes">
+              <span data-i18n="notice">48 h de antecedência</span>
+              <a class="text-link" href="#entregas" data-i18n="seeDelivery">Ver entregas</a>
+              <a class="text-link" href="#faq-alergenos" data-faq-open="faq-alergenos" data-i18n="ingredientsLink">Ingredientes e alérgenos</a>
+            </p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Díptico: o primeiro corte | para oferecer -->
+<section class="diptych" id="oferecer" aria-label="O primeiro corte e Para oferecer" data-i18n-aria="diptychLabel">
+  <figure class="dip-cut">
+    <picture>
+      <source type="image/webp" srcset="img/corte-600.webp 600w, img/corte-900.webp 900w" sizes="(max-width: 760px) 100vw, 36vw">
+      <img src="img/corte-900.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Uma fatia de Ubolo com uma framboesa, com o interior cremoso à vista" data-i18n-alt="cutAlt">
+    </picture>
+    <figcaption data-i18n="firstCut">O primeiro corte</figcaption>
+  </figure>
+  <div class="dip-gift">
+    <picture data-cursor="cursorGift" data-gift-pic>
+      <source type="image/webp" srcset="img/oferta-768.webp 768w, img/oferta-1152.webp 1152w, img/oferta-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 58vw">
+      <img src="img/oferta-1152.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="Caixa kraft com laço, o Ubolo e um cartão escrito à mão: «Um bolo de chocolate para partilhar.»" data-i18n-alt="giftAlt">
+    </picture>
+    <div class="dip-gift-text">
+      <h2 data-i18n="giftTitle">Para oferecer</h2>
+      <p data-i18n="giftLead">Numa caixa kraft com laço, e as suas palavras no cartão.</p>
+      <button type="button" class="choose" id="giftGo" aria-controls="compra" data-i18n="giveUbolo">Oferecer um Ubolo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Opiniões: only real ones, from REVIEWS in js/app.js. The section stays hidden while that list is empty. -->
+<section class="reviews" id="opinioes" aria-labelledby="reviewsTitle" hidden>
+  <h2 id="reviewsTitle" class="section-title" data-i18n="reviewsTitle">O que dizem</h2>
+  <ul class="reviews-list" id="reviewsList"></ul>
+</section>
+
+<!-- 3. Na cozinha da Teresa -->
+<section class="kitchen" id="teresa" aria-labelledby="kitchenTitle">
+  <blockquote class="kitchen-quote" data-i18n="quote">«O chocolate sempre foi a minha perdição. Provei bolos de chocolate pelo mundo inteiro e fiz o Ubolo para ser o melhor de todos.»</blockquote>
+  <div class="kitchen-media frame" id="teresaMedia" data-cursor="cursorPlay">
+    <picture>
+      <source type="image/webp" srcset="img/preparacao-480.webp">
+      <img src="img/preparacao-480.jpg" width="480" height="848" loading="lazy" decoding="async" alt="Teresa a verter a massa de chocolate na forma" data-i18n-alt="teresaAlt">
+    </picture>
+    <!-- The 480 × 848 clip plays inside this vertical frame. No separate window. -->
+    <video id="prepVideo" muted playsinline preload="none" aria-hidden="true"></video>
+  </div>
+  <div class="kitchen-text">
+    <h2 id="kitchenTitle" data-i18n="kitchenTitle">Na cozinha da Teresa</h2>
+    <p data-i18n="training">Teresa Xavier formou-se no Le Cordon Bleu e como Mestra Chocolateira na academia Callebaut, na Bélgica.</p>
+    <button type="button" class="choose" id="prepPlay" aria-controls="teresaMedia" data-i18n="watchPrep">Ver a preparação</button>
+  </div>
+</section>
+
+<!-- 4. Também para encomendar -->
+<section class="more" id="encomendas" aria-labelledby="moreTitle">
+  <h2 id="moreTitle" class="section-title" data-i18n="moreTitle">Também para encomendar</h2>
+  <div class="more-grid">
+    <article class="more-item">
+      <picture>
+        <source type="image/webp" srcset="img/especial-coracao-800.webp 800w, img/especial-coracao-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 46vw">
+        <img src="img/especial-coracao-1200.jpg" width="1200" height="801" loading="lazy" decoding="async" alt="Ubolo em forma de coração, coberto de framboesas e com um coração de chocolate" data-i18n-alt="specialAlt">
+      </picture>
+      <h3 data-i18n="specialTitle">Edições especiais</h3>
+      <p data-i18n="specialText">Para uma data especial, o Ubolo pode ganhar outra forma e outra decoração. Diga-nos o que tem em mente e confirmamos o que é possível.</p>
+      <a class="text-link" href="https://www.instagram.com/ubolo_chocolate/" rel="noopener" data-i18n="askInstagram">Perguntar pelo Instagram</a>
+    </article>
+    <article class="more-item">
+      <picture>
+        <source type="image/webp" srcset="img/eventos-720.webp 720w, img/eventos-1080.webp 1080w" sizes="(max-width: 760px) 100vw, 46vw">
+        <img src="img/eventos-1080.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="Ubolo com framboesas, cortado e servido em pratos" data-i18n-alt="eventsAlt">
+      </picture>
+      <h3 data-i18n="eventsTitle">Eventos e empresas</h3>
+      <p data-i18n="eventsText">Para mesas maiores, reuniões ou encomendas em quantidade. Conte-nos a data e o número de pessoas e respondemos com a disponibilidade.</p>
+      <a class="text-link" href="https://www.instagram.com/ubolo_chocolate/" rel="noopener" data-i18n="askInstagram">Perguntar pelo Instagram</a>
+    </article>
+  </div>
+</section>
+
+<!-- 5. Entregas e recolhas -->
+<section class="delivery" id="entregas" aria-labelledby="delTitle">
+  <div class="delivery-text">
+    <h2 id="delTitle" class="section-title" data-i18n="delTitle">Entregas e recolhas</h2>
+    <p data-i18n="delP1">Entregamos em casa, na morada que indicar ao encomendar.</p>
+    <p data-i18n="delP2">Se preferir, pode recolher o seu Ubolo sem custo no Casino Estoril ou em Pinhal Novo.</p>
+    <p data-i18n="delP3">Cada Ubolo é feito à mão por encomenda, com 48 h de antecedência. No carrinho, escolha entrega ou recolha e o dia.</p>
+  </div>
+  <div class="fees-wrap">
+    <table class="fees">
+      <caption data-i18n="feesHome">Entrega em casa</caption>
+      <tbody>
+        <tr><th scope="row" data-i18n="zoneCO">Cascais e Oeiras</th><td data-i18n="freeCap">Grátis</td></tr>
+        <tr><th scope="row">Setúbal</th><td data-i18n="freeCap">Grátis</td></tr>
+        <tr><th scope="row" data-i18n="zoneLX">Lisboa</th><td data-fee="10"></td></tr>
+      </tbody>
+    </table>
+    <table class="fees">
+      <caption data-i18n="feesPickup">Recolha</caption>
+      <tbody>
+        <tr><th scope="row">Casino Estoril</th><td data-i18n="freeCap">Grátis</td></tr>
+        <tr><th scope="row"><span>Pinhal Novo</span> <small data-i18n="spotTbc">local a confirmar</small></th><td data-i18n="freeCap">Grátis</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. Instagram: real posts from instagram.com/ubolo_chocolate -->
+<section class="insta" id="instagram" aria-labelledby="instaTitle">
+  <div class="insta-head">
+    <h2 id="instaTitle" class="section-title">Instagram</h2>
+    <a class="text-link" href="https://www.instagram.com/ubolo_chocolate/" rel="noopener" data-i18n="followUs">Siga-nos no Instagram</a>
+  </div>
+  <ul class="insta-strip" tabindex="0" aria-label="Publicações do Ubolo no Instagram" data-i18n-aria="instaStrip">
+    <li><a data-cursor="cursorOpen" href="https://www.instagram.com/p/CriL67hM0w3/" rel="noopener"><img src="img/ig-CriL67hM0w3.webp" width="640" height="640" loading="lazy" decoding="async" alt="Cinco Ubolos com coberturas diferentes: frutos vermelhos, pistácio, avelã e raspas de chocolate" data-i18n-alt="igFlavours"></a></li>
+    <li><a data-cursor="cursorOpen" href="https://www.instagram.com/p/Cqd91nvMb-p/" rel="noopener"><img src="img/ig-Cqd91nvMb-p.webp" width="640" height="640" loading="lazy" decoding="async" alt="Ubolo coberto de pistácios" data-i18n-alt="igPistachio"></a></li>
+    <li><a data-cursor="cursorOpen" href="https://www.instagram.com/p/CqTxQkTsEcG/" rel="noopener"><img src="img/ig-CqTxQkTsEcG.webp" width="640" height="640" loading="lazy" decoding="async" alt="Ubolo com rolinhos de chocolate e doce de leite" data-i18n-alt="igDoce"></a></li>
+    <li><a data-cursor="cursorOpen" href="https://www.instagram.com/p/CrWZdb4MSjm/" rel="noopener"><img src="img/ig-CrWZdb4MSjm.webp" width="640" height="640" loading="lazy" decoding="async" alt="Ubolo com avelãs picadas, visto de cima" data-i18n-alt="igHazelnut"></a></li>
+    <li><a data-cursor="cursorOpen" href="https://www.instagram.com/p/CqL-UkysN0H/" rel="noopener"><img src="img/ig-CqL-UkysN0H.webp" width="640" height="640" loading="lazy" decoding="async" alt="Colheres com chocolate e doce de leite" data-i18n-alt="igSpoons"></a></li>
+  </ul>
+</section>
+
+<!-- 7. Perguntas frequentes -->
+<section class="faq" id="perguntas" aria-labelledby="faqTitle">
+  <h2 id="faqTitle" class="section-title" data-i18n="faqTitle">Perguntas frequentes</h2>
+  <div class="faq-list">
+    <details id="faq-antecedencia"><summary data-i18n="qLead">Com quanta antecedência devo encomendar?</summary><p data-i18n="aLead">Com 48 h de antecedência. Cada Ubolo é feito à mão por encomenda.</p></details>
+    <details id="faq-conservacao"><summary data-i18n="qKeep">Como devo conservar o bolo?</summary><p data-i18n="aKeep">Conserva-se uma semana fora do frigorífico e duas semanas dentro. Também pode ser congelado.</p></details>
+    <details id="faq-pagamento"><summary data-i18n="qPay">Como posso pagar?</summary><p data-i18n="aPay">Com MB WAY, referência Multibanco, cartão ou Apple Pay.</p></details>
+    <details id="faq-entrega"><summary data-i18n="qDelivery">Onde entregam e quanto custa?</summary><p data-i18n="aDelivery">A entrega é grátis em Cascais, Oeiras e Setúbal. Em Lisboa custa 10 €. Escolha a zona e o dia no carrinho.</p></details>
+    <details id="faq-grandes"><summary data-i18n="qLarge">Fazem encomendas grandes?</summary><p data-i18n="aLarge">Para eventos, empresas ou várias unidades, fale connosco pelo Instagram. Confirmamos a disponibilidade para a sua data.</p></details>
+    <details id="faq-alergenos"><summary data-i18n="qIngr">Ingredientes e alérgenos</summary>
+      <p data-i18n="aIngr1">O Ubolo leva chocolate e manteiga, por isso contém leite. Os recheios de doce de leite e de chocolate branco também contêm leite, e o de pistácio contém frutos de casca rija.</p>
+      <p data-i18n="aIngr2">Estamos a preparar a lista completa de ingredientes. Se tiver alguma alergia, fale connosco pelo Instagram antes de encomendar.</p></details>
+    <details id="faq-oferta"><summary data-i18n="qGift">Como funciona a oferta?</summary><p data-i18n="aGift">Marque «É para oferecer» na encomenda. O Ubolo segue numa caixa kraft com laço e um cartão com a sua dedicatória, até 200 caracteres.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img src="img/logo.svg" alt="" width="55" height="60" loading="lazy">
+      <p data-i18n="footLine">Bolo de chocolate trufado, feito à mão por Teresa Xavier.</p>
+      <a class="choose" href="#loja" data-i18n="order">Encomendar</a>
+    </div>
+    <nav class="foot-col" aria-labelledby="footShop">
+      <h2 id="footShop" data-i18n="footShop">Loja</h2>
+      <ul>
+        <li><a href="#loja" data-i18n="navCake">O bolo</a></li>
+        <li><a href="#oferecer" data-i18n="navGift">Oferecer</a></li>
+        <li><a href="#encomendas" data-i18n="moreTitle">Também para encomendar</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-labelledby="footHelp">
+      <h2 id="footHelp" data-i18n="footHelp">Ajuda</h2>
+      <ul>
+        <li><a href="#entregas" data-i18n="delTitle">Entregas e recolhas</a></li>
+        <li><a href="#perguntas" data-i18n="footFaq">Perguntas frequentes</a></li>
+        <li><a href="#faq-alergenos" data-faq-open="faq-alergenos" data-i18n="ingredientsLink">Ingredientes e alérgenos</a></li>
+      </ul>
+    </nav>
+    <div class="foot-col">
+      <h2 data-i18n="footPickup">Recolha</h2>
+      <ul>
+        <li>Casino Estoril</li>
+        <li><span>Pinhal Novo</span> <small data-i18n="spotTbc">local a confirmar</small></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2 data-i18n="footContact">Contacto</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/ubolo_chocolate/" rel="noopener">Instagram @ubolo_chocolate</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Ubolo Chocolate</span>
+    <span data-i18n="photo">Fotografia: Mário Cerdeira</span>
+    <a href="https://www.livroreclamacoes.pt/Inicio/" rel="noopener" data-i18n="complaints">Livro de Reclamações</a>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" aria-hidden="true">
+  <div class="mbar-text"><span id="mlab"></span><b id="mprice"></b></div>
+  <button type="button" class="btn" id="mgo" tabindex="-1" data-i18n="order">Encomendar</button>
+</div>
+
+<!-- Cart -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-labelledby="cartTitle" aria-hidden="true" inert>
+  <div class="drawer-head"><h2 id="cartTitle" data-i18n="yourOrder">A sua encomenda</h2><button type="button" class="text-link" id="closeCart" data-i18n="close">Fechar</button></div>
+  <div class="drawer-body" id="dbody"></div>
+  <div class="drawer-foot" id="dfoot"></div>
+</aside>
+
+<dialog class="sheet" id="dlg-done" aria-labelledby="doneT">
+  <h2 id="doneT" data-i18n="thanks">Obrigado</h2>
+  <p id="doneP"></p>
+  <p class="muted" data-i18n="prototype">Isto é uma maqueta: não foi feita nenhuma encomenda nem cobrado nenhum valor.</p>
+  <button type="button" class="btn btn-block" id="doneOk" data-i18n="close">Fechar</button>
+</dialog>
+
+<script src="js/app.js"></script>
+</body>
+</html>
