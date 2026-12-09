@@ -11,7 +11,7 @@
 <link rel="icon" href="img/icone-ubolo-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/icone-ubolo-180.png">
 <meta name="theme-color" content="#F8E9D7">
-<link rel="preload" as="image" type="image/webp" href="img/hero-bolo-900.webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="img/bolo-principal-900.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,300..600;1,62.5..100,300..600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -52,8 +52,8 @@
       <!-- Provisional photo (foto/bolo-placeholder.jpg). Replace with a real photo of the low cake with a slice taken out. -->
       <figure class="arch">
         <picture>
-          <source type="image/webp" srcset="img/hero-bolo-600.webp 600w, img/hero-bolo-900.webp 900w, img/hero-bolo-1122.webp 1122w" sizes="(max-width: 760px) 62vw, 430px">
-          <img src="img/hero-bolo-900.jpg" width="900" height="1125" fetchpriority="high" decoding="async" alt="Ubolo, um bolo de chocolate trufado baixo, polvilhado de cacau, com uma fatia retirada" data-i18n-alt="heroAlt">
+          <source type="image/webp" srcset="img/bolo-principal-600.webp 600w, img/bolo-principal-900.webp 900w, img/bolo-principal-1122.webp 1122w" sizes="(max-width: 760px) 62vw, 430px">
+          <img src="img/bolo-principal-900.jpg" width="900" height="1125" fetchpriority="high" decoding="async" alt="Ubolo, um bolo de chocolate trufado baixo, polvilhado de cacau, com uma fatia retirada" data-i18n-alt="heroAlt">
         </picture>
         <img class="arch-edge" src="img/caixa/borde-hero.svg" alt="" width="400" height="500">
       </figure>
@@ -157,8 +157,8 @@
 <!-- 3. The four boxes, each with its band -->
 <section class="boxes-show sheet" id="caixas" aria-labelledby="boxesTitle">
   <div class="boxes-head">
-    <h2 id="boxesTitle" class="title" data-i18n="boxesTitle">Quatro caixas, o mesmo bolo.</h2>
-    <p data-i18n="boxesLead">Cada Ubolo segue numa caixa ilustrada, com a sua faja. A ilustração muda; o bolo é sempre o mesmo. Escolha a sua ao encomendar.</p>
+    <h2 id="boxesTitle" class="title" data-i18n="boxesTitle">Quatro faixas, o mesmo bolo.</h2>
+    <p data-i18n="boxesLead">Cada Ubolo segue numa caixa kraft, com uma ilustração por dentro e a faixa por cima. Há quatro desenhos; o bolo é sempre o mesmo.</p>
   </div>
   <ul class="lids" id="lids"></ul>
 </section>
@@ -212,7 +212,7 @@
       <div>
         <h3 data-i18n="specialTitle">Edições especiais</h3>
         <p data-i18n="specialText">Para uma data especial, o Ubolo pode ganhar outra forma e outra decoração. Diga-nos o que tem em mente e confirmamos o que é possível.</p>
-        <a class="link" href="https://www.instagram.com/ubolo_chocolate/" rel="noopener" data-i18n="askInstagram">Perguntar pelo Instagram</a>
+        <a class="link" href="https://wa.me/351910523903" rel="noopener" data-wa="waSpecial" data-i18n="askWhatsApp">Perguntar pelo WhatsApp</a>
       </div>
     </article>
     <article class="more-item">
@@ -223,7 +223,7 @@
       <div>
         <h3 data-i18n="eventsTitle">Eventos e empresas</h3>
         <p data-i18n="eventsText">Para mesas maiores, reuniões ou encomendas em quantidade. Conte-nos a data e o número de pessoas e respondemos com a disponibilidade.</p>
-        <a class="link" href="https://www.instagram.com/ubolo_chocolate/" rel="noopener" data-i18n="askInstagram">Perguntar pelo Instagram</a>
+        <a class="link" href="https://wa.me/351910523903" rel="noopener" data-wa="waEvents" data-i18n="askWhatsApp">Perguntar pelo WhatsApp</a>
       </div>
     </article>
   </div>
@@ -255,7 +255,7 @@
           <tr><th scope="row"><span>Pinhal Novo</span> <small data-i18n="spotTbc">local a confirmar</small></th><td data-i18n="freeCap">Grátis</td></tr>
         </tbody>
       </table>
-      <p class="pay-line"><span data-i18n="payLabel">Pagamento</span> <span data-i18n="payMethods">MB WAY, referência Multibanco, cartão ou Apple Pay</span></p>
+      <p class="pay-line"><span data-i18n="payLabel">Pagamento</span> <span data-i18n="payMethods">MB WAY, referência Multibanco, cartão, Apple Pay ou Google Pay</span></p>
     </div>
   </div>
 </section>
@@ -277,17 +277,25 @@
 
 <!-- 9. Perguntas frequentes -->
 <section class="faq sheet" id="perguntas" aria-labelledby="faqTitle">
-  <h2 id="faqTitle" class="title" data-i18n="faqTitle">Perguntas frequentes</h2>
+  <div class="faq-side">
+    <h2 id="faqTitle" class="title" data-i18n="faqTitle">Perguntas frequentes</h2>
+    <aside class="contact" aria-labelledby="contactTitle">
+      <h3 id="contactTitle" data-i18n="contactTitle">Ainda com dúvidas?</h3>
+      <p data-i18n="contactText">Escreva-nos pelo WhatsApp ou por email e ajudamos com a sua encomenda.</p>
+      <a class="contact-wa" href="https://wa.me/351910523903" rel="noopener" data-wa="waHello"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path transform="translate(6.6 6.6) scale(.45)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="currentColor"/></svg><span><b data-i18n="waLabel">Escrever no WhatsApp</b><small>+351 910 523 903</small></span></a>
+      <a class="contact-wa contact-mail" href="mailto:info@ubolochocolate.com"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 6.5l8 6.2 8-6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><b data-i18n="mailLabel">Escrever um email</b><small>info@ubolochocolate.com</small></span></a>
+    </aside>
+  </div>
   <div class="faq-list">
     <details id="faq-antecedencia"><summary data-i18n="qLead">Com quanta antecedência devo encomendar?</summary><p data-i18n="aLead">Com 48 h de antecedência. Cada Ubolo é feito à mão por encomenda.</p></details>
     <details id="faq-conservacao"><summary data-i18n="qKeep">Como devo conservar o bolo?</summary><p data-i18n="aKeep">Conserva-se uma semana fora do frigorífico e duas semanas dentro. Também pode ser congelado.</p></details>
-    <details id="faq-pagamento"><summary data-i18n="qPay">Como posso pagar?</summary><p data-i18n="aPay">Com MB WAY, referência Multibanco, cartão ou Apple Pay.</p></details>
+    <details id="faq-pagamento"><summary data-i18n="qPay">Como posso pagar?</summary><p data-i18n="aPay">Com MB WAY, referência Multibanco, cartão, Apple Pay ou Google Pay.</p></details>
     <details id="faq-entrega"><summary data-i18n="qDelivery">Entregam em casa? Posso recolher?</summary><p data-i18n="aDelivery">Sim. Entregamos na morada que indicar no carrinho: grátis em Cascais, Oeiras e Setúbal, e 10 € em Lisboa. Também pode recolher sem custo no Casino Estoril ou em Pinhal Novo (local a confirmar). Escolha a opção e o dia ao encomendar.</p></details>
-    <details id="faq-caixas"><summary data-i18n="qBoxes">As caixas mudam o sabor?</summary><p data-i18n="aBoxes">Não. As quatro ilustrações são desenhos da caixa. O bolo é o mesmo; o sabor só muda se escolher um recheio.</p></details>
-    <details id="faq-grandes"><summary data-i18n="qLarge">Fazem encomendas grandes?</summary><p data-i18n="aLarge">Para eventos, empresas ou várias unidades, fale connosco pelo Instagram. Confirmamos a disponibilidade para a sua data.</p></details>
+    <details id="faq-caixas"><summary data-i18n="qBoxes">As caixas mudam o sabor?</summary><p data-i18n="aBoxes">Não. Os quatro desenhos são da faixa da caixa. O bolo é o mesmo; o sabor só muda se escolher um recheio.</p></details>
+    <details id="faq-grandes"><summary data-i18n="qLarge">Fazem encomendas grandes?</summary><p data-i18n="aLarge">Para eventos, empresas ou várias unidades, fale connosco pelo WhatsApp. Confirmamos a disponibilidade para a sua data.</p></details>
     <details id="faq-alergenos"><summary data-i18n="qIngr">Ingredientes e alérgenos</summary>
       <p data-i18n="aIngr1">O Ubolo leva chocolate e manteiga, por isso contém leite. Os recheios de doce de leite e de chocolate branco também contêm leite, e o de pistácio contém frutos de casca rija.</p>
-      <p data-i18n="aIngr2">Estamos a preparar a lista completa de ingredientes. Se tiver alguma alergia, fale connosco pelo Instagram antes de encomendar.</p></details>
+      <p data-i18n="aIngr2">Estamos a preparar a lista completa de ingredientes. Se tiver alguma alergia, fale connosco pelo WhatsApp antes de encomendar.</p></details>
     <details id="faq-oferta"><summary data-i18n="qGift">Como funciona a oferta?</summary><p data-i18n="aGift">Marque «É para oferecer» na encomenda e escreva a dedicatória, até 200 caracteres. Segue num cartão, com o bolo.</p></details>
   </div>
 </section>
@@ -330,6 +338,8 @@
     <div class="foot-col">
       <h2 data-i18n="footContact">Contacto</h2>
       <ul>
+        <li><a href="https://wa.me/351910523903" rel="noopener" data-wa="waHello">WhatsApp +351 910 523 903</a></li>
+        <li><a href="mailto:info@ubolochocolate.com">info@ubolochocolate.com</a></li>
         <li><a href="https://www.instagram.com/ubolo_chocolate/" rel="noopener">Instagram @ubolo_chocolate</a></li>
       </ul>
       <span class="lang" role="group" aria-label="Idioma / Language">
@@ -344,6 +354,8 @@
   </div>
   <div class="foot-word" aria-hidden="true">UBOLO</div>
 </footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/351910523903" rel="noopener" data-wa="waHello" aria-label="Falar connosco pelo WhatsApp" data-i18n-aria="waFloat"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path transform="translate(6.6 6.6) scale(.45)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="currentColor"/></svg></a>
 
 <div class="mbar" id="mbar" aria-hidden="true">
   <div class="mbar-text"><span id="mlab"></span><b id="mprice"></b></div>

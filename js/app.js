@@ -78,8 +78,8 @@
     ingredientsLink: ['Ingredientes e alérgenos', 'Ingredients and allergens'],
     close: ['Fechar', 'Close'],
     fillNote: ['Fotografia ilustrativa. A decoração pode variar.', 'Illustrative photo. The decoration may vary.'],
-    boxesTitle: ['Quatro caixas, o mesmo bolo.', 'Four boxes, one cake.'],
-    boxesLead: ['Cada Ubolo segue numa caixa ilustrada, com a sua faixa. A ilustração muda; o bolo é sempre o mesmo. Escolha a sua ao encomendar.', 'Every Ubolo goes in an illustrated box with its own band. The illustration changes; the cake is always the same. Choose yours when you order.'],
+    boxesTitle: ['Quatro faixas, o mesmo bolo.', 'Four bands, one cake.'],
+    boxesLead: ['Cada Ubolo segue numa caixa kraft, com uma ilustração por dentro e a faixa por cima. Há quatro desenhos; o bolo é sempre o mesmo.', 'Every Ubolo goes in a kraft box, with an illustration inside and the band on top. There are four designs; the cake is always the same.'],
     cakeTitle: ['Intenso, cremoso e aveludado.', 'Intense, creamy and velvety.'],
     cakeLead: ['Um bolo de chocolate trufado, baixo e denso, feito à mão por encomenda. A receita é de Teresa Xavier.', 'A low, dense truffle chocolate cake, made by hand to order. The recipe is Teresa Xavier’s.'],
     factSizes: ['Tamanhos', 'Sizes'],
@@ -110,7 +110,15 @@
     eventsTitle: ['Eventos e empresas', 'Events and companies'],
     eventsText: ['Para mesas maiores, reuniões ou encomendas em quantidade. Conte-nos a data e o número de pessoas e respondemos com a disponibilidade.', 'For bigger tables, meetings or larger orders. Tell us the date and the number of guests and we will reply with availability.'],
     eventsAlt: ['Ubolo com framboesas, cortado e servido em pratos', 'Ubolo with raspberries, sliced and served on plates'],
-    askInstagram: ['Perguntar pelo Instagram', 'Ask on Instagram'],
+    askWhatsApp: ['Perguntar pelo WhatsApp', 'Ask on WhatsApp'],
+    contactTitle: ['Ainda com dúvidas?', 'Still have a question?'],
+    contactText: ['Escreva-nos pelo WhatsApp ou por email e ajudamos com a sua encomenda.', 'Message us on WhatsApp or by email and we will help with your order.'],
+    waLabel: ['Escrever no WhatsApp', 'Message us on WhatsApp'],
+    mailLabel: ['Escrever um email', 'Send an email'],
+    waFloat: ['Falar connosco pelo WhatsApp', 'Chat with us on WhatsApp'],
+    waHello: ['Olá! Tenho uma pergunta sobre o Ubolo.', 'Hello! I have a question about Ubolo.'],
+    waSpecial: ['Olá! Gostaria de encomendar uma edição especial do Ubolo.', 'Hello! I would like to order a special edition Ubolo.'],
+    waEvents: ['Olá! Gostaria de encomendar Ubolos para um evento.', 'Hello! I would like to order Ubolos for an event.'],
     delTitle: ['Entregas e recolhas', 'Delivery and pick-up'],
     delP1: ['Entregamos em casa, na morada que indicar ao encomendar. A entrega é feita pela própria equipa Ubolo.', 'We deliver to your door, at the address you give when you order. The Ubolo team delivers it in person.'],
     delP2: ['Se preferir, pode recolher o seu Ubolo sem custo no Casino Estoril ou em Pinhal Novo.', 'If you prefer, you can collect your Ubolo free of charge at Casino Estoril or in Pinhal Novo.'],
@@ -122,7 +130,7 @@
     zoneLX: ['Lisboa', 'Lisbon'],
     freeCap: ['Grátis', 'Free'],
     payLabel: ['Pagamento', 'Payment'],
-    payMethods: ['MB WAY, referência Multibanco, cartão ou Apple Pay', 'MB WAY, Multibanco reference, card or Apple Pay'],
+    payMethods: ['MB WAY, referência Multibanco, cartão, Apple Pay ou Google Pay', 'Card, Apple Pay, Google Pay, MB WAY or a Multibanco reference'],
     followUs: ['Siga-nos no Instagram', 'Follow us on Instagram'],
     instaStrip: ['Publicações do Ubolo no Instagram', 'Ubolo posts on Instagram'],
     igFlavours: ['Cinco Ubolos com coberturas diferentes: frutos vermelhos, pistácio, avelã e raspas de chocolate', 'Five Ubolos with different toppings: red berries, pistachio, hazelnut and chocolate shavings'],
@@ -136,16 +144,16 @@
     qKeep: ['Como devo conservar o bolo?', 'How should I store the cake?'],
     aKeep: ['Conserva-se uma semana fora do frigorífico e duas semanas dentro. Também pode ser congelado.', 'It keeps for a week out of the fridge and two weeks in it. You can also freeze it.'],
     qPay: ['Como posso pagar?', 'How can I pay?'],
-    aPay: ['Com MB WAY, referência Multibanco, cartão ou Apple Pay.', 'With MB WAY, a Multibanco reference, card or Apple Pay.'],
+    aPay: ['Com MB WAY, referência Multibanco, cartão, Apple Pay ou Google Pay.', 'By card, Apple Pay or Google Pay, or with MB WAY or a Multibanco reference. You don’t need a Portuguese bank account.'],
     qDelivery: ['Entregam em casa? Posso recolher?', 'Do you deliver to my door? Can I collect?'],
     aDelivery: ['Sim. Entregamos na morada que indicar no carrinho: grátis em Cascais, Oeiras e Setúbal, e 10 € em Lisboa. Também pode recolher sem custo no Casino Estoril ou em Pinhal Novo (local a confirmar). Escolha a opção e o dia ao encomendar.', 'Yes. We deliver to the address you give in the cart: free in Cascais, Oeiras and Setúbal, and €10 in Lisbon. You can also collect free of charge at Casino Estoril or in Pinhal Novo (exact spot to be confirmed). Choose the option and the day when you order.'],
     qBoxes: ['As caixas mudam o sabor?', 'Do the boxes change the flavour?'],
-    aBoxes: ['Não. As quatro ilustrações são desenhos da caixa. O bolo é o mesmo; o sabor só muda se escolher um recheio.', 'No. The four illustrations are box designs. The cake is the same; the flavour only changes if you choose a filling.'],
+    aBoxes: ['Não. Os quatro desenhos são da faixa da caixa. O bolo é o mesmo; o sabor só muda se escolher um recheio.', 'No. The four designs are for the band on the box. The cake is the same; the flavour only changes if you choose a filling.'],
     qLarge: ['Fazem encomendas grandes?', 'Do you take large orders?'],
-    aLarge: ['Para eventos, empresas ou várias unidades, fale connosco pelo Instagram. Confirmamos a disponibilidade para a sua data.', 'For events, companies or several cakes, message us on Instagram. We will confirm availability for your date.'],
+    aLarge: ['Para eventos, empresas ou várias unidades, fale connosco pelo WhatsApp. Confirmamos a disponibilidade para a sua data.', 'For events, companies or several cakes, message us on WhatsApp. We will confirm availability for your date.'],
     qIngr: ['Ingredientes e alérgenos', 'Ingredients and allergens'],
     aIngr1: ['O Ubolo leva chocolate e manteiga, por isso contém leite. Os recheios de doce de leite e de chocolate branco também contêm leite, e o de pistácio contém frutos de casca rija.', 'Ubolo is made with chocolate and butter, so it contains milk. The dulce de leche and white chocolate fillings also contain milk, and the pistachio filling contains tree nuts.'],
-    aIngr2: ['Estamos a preparar a lista completa de ingredientes. Se tiver alguma alergia, fale connosco pelo Instagram antes de encomendar.', 'We are preparing the full ingredient list. If you have an allergy, please message us on Instagram before ordering.'],
+    aIngr2: ['Estamos a preparar a lista completa de ingredientes. Se tiver alguma alergia, fale connosco pelo WhatsApp antes de encomendar.', 'We are preparing the full ingredient list. If you have an allergy, please message us on WhatsApp before ordering.'],
     qGift: ['Como funciona a oferta?', 'How do gifts work?'],
     aGift: ['Marque «É para oferecer» na encomenda e escreva a dedicatória, até 200 caracteres. Segue num cartão, com o bolo.', 'Tick “It’s a gift” when you order and write your message, up to 200 characters. It goes on a card, with the cake.'],
     footLine: ['Bolo de chocolate trufado, feito à mão por Teresa Xavier.', 'Truffle chocolate cake, made by hand by Teresa Xavier.'],
@@ -169,7 +177,9 @@
   };
   let lang = store.get('ubolo-lang') === 'en' ? 'en' : 'pt';
   let size = 0, box = 'cacau', hasFill = false, fill = FILLS[0][0], gift = false, configOpen = false;
-  let cart = [], stage = 'details', mode = '', zone = '', point = '', day = 0, pay = 'mbway', errors = {};
+  let cart = [], stage = 'details', mode = '', zone = '', point = '', day = 0, pay = '', errors = {};
+  // Until the customer picks one: card first in English (no Portuguese bank needed), MB WAY in Portuguese.
+  const payNow = () => pay || (lang === 'en' ? 'card' : 'mbway');
   // Contact and address: kept in memory only, never stored.
   const info = { name: '', phone: '', email: '', street: '', postcode: '', city: '', notes: '' };
   try {
@@ -210,7 +220,6 @@
   function renderBoxPick() {
     const b = boxOf(box);
     $$('input[name="box"]').forEach(r => { r.checked = r.value === box; });
-    $$('.lid').forEach(l => l.setAttribute('aria-pressed', String(l.dataset.box === box)));
     $$('.bx').forEach(l => {
       const x = boxOf(l.dataset.box);
       const art = l.querySelector('.bx-art');
@@ -225,15 +234,15 @@
     if (changed && !reduce) { card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); }
   }
 
-  // The four boxes, each a lid with its band and label.
+  // The four designs: the illustration with the band across it. Information only: the box is chosen when ordering.
   function renderLids() {
-    $('#lids').innerHTML = BOXES.map(b => `<li><button type="button" class="lid" data-box="${b.id}" aria-pressed="${b.id === box}" style="--c:${b.color}">
-      <span class="lid-top"><img src="${b.art}-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+    $('#lids').innerHTML = BOXES.map(b => `<li><figure class="lid" data-box="${b.id}" style="--c:${b.color}">
+      <span class="lid-top" role="img" aria-label="${esc(T('Ilustração ', 'Illustration ') + b.label + T(', com a faixa', ', with the band'))}">
+        <img src="${b.art}-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
         <span class="lid-band" style="background-image:url(${b.pattern});background-size:100% auto"></span>
-        <span class="lid-label"><b>UBOLO</b><i>${T('Bolo de chocolate trufado', 'Truffle chocolate cake')}</i></span></span>
-      <span class="lid-name"><b>${esc(b.label)}</b><span>${b.id === box ? T('Escolhida', 'Chosen') : T('Escolher', 'Choose')}</span></span>
-      <span class="sr">${T('Escolher a caixa ', 'Choose the box ')}${esc(b.label)}</span>
-    </button></li>`).join('');
+        <span class="lid-label" aria-hidden="true"><b>UBOLO</b><i>${T('Bolo de chocolate trufado', 'Truffle chocolate cake')}</i></span></span>
+      <figcaption class="lid-name"><b>${esc(b.label)}</b></figcaption>
+    </figure></li>`).join('');
   }
 
   /* ---------- Configurator ---------- */
@@ -244,7 +253,7 @@
     // One photo per filling, stacked; the active one fades in. Built once, alt texts follow the language.
     const ph = $('#fillPhotos');
     if (!ph.children.length) {
-      ph.innerHTML = `<picture class="fp-img" data-fill=""><source type="image/webp" srcset="img/hero-bolo-600.webp 600w, img/hero-bolo-900.webp 900w, img/hero-bolo-1122.webp 1122w" sizes="(max-width: 760px) 92vw, 660px"><img src="img/hero-bolo-900.jpg" width="900" height="1125" decoding="async" alt=""></picture>` +
+      ph.innerHTML = `<picture class="fp-img" data-fill=""><source type="image/webp" srcset="img/bolo-principal-600.webp 600w, img/bolo-principal-900.webp 900w, img/bolo-principal-1122.webp 1122w" sizes="(max-width: 760px) 92vw, 660px"><img src="img/bolo-principal-900.jpg" width="900" height="1125" decoding="async" alt=""></picture>` +
         FILLS.map(([id]) =>
         `<picture class="fp-img" data-fill="${id}"><source type="image/webp" srcset="img/recheio-${id}-480.webp 480w, img/recheio-${id}-800.webp?v=2 800w, img/recheio-${id}-1200.webp 1200w, img/recheio-${id}-1800.webp 1800w" sizes="(max-width: 760px) 104vw, 1000px"><img src="img/recheio-${id}-1200.jpg" width="1200" height="801" loading="lazy" decoding="async" alt=""></picture>`).join('');
     }
@@ -359,11 +368,12 @@
     const msg = k => errors[k] ? `<p class="error" id="e-${k}">${errors[k]}</p>` : '';
     const input = (k, label, attrs) =>
       `<div class="field"><label for="f-${k}">${label}</label><input id="f-${k}" data-info="${k}" value="${esc(info[k])}" ${attrs}${err(k)}>${msg(k)}</div>`;
-    const payOpts = [['mbway', 'MB WAY'], ['mb', T('Referência Multibanco', 'Multibanco reference')], ['card', T('Cartão ou Apple Pay', 'Card or Apple Pay')]];
+    const payOpts = [['mbway', 'MB WAY'], ['mb', T('Referência Multibanco', 'Multibanco reference')], ['card', T('Cartão, Apple Pay ou Google Pay', 'Card, Apple Pay or Google Pay')]];
+    if (lang === 'en') payOpts.unshift(payOpts.pop());
     let where = '';
     if (mode === 'home') {
       where = `<div class="field"><label for="zone">${T('Zona de entrega', 'Delivery area')}</label><select id="zone"${err('zone')}><option value="">${T('Escolher…', 'Choose…')}</option>${ZONES.map(z => `<option value="${z.id}"${z.id === zone ? ' selected' : ''}>${L(z.n)}, ${z.fee ? eur(z.fee) : T('grátis', 'free')}</option>`).join('')}</select>${msg('zone')}</div>
-        <p class="drawer-note">${T('Entregamos nós, a equipa Ubolo. Fora destas zonas, fale connosco pelo Instagram.', 'We, the Ubolo team, deliver it ourselves. Outside these areas, message us on Instagram.')}</p>
+        <p class="drawer-note">${T('Entregamos nós, a equipa Ubolo. Fora destas zonas, fale connosco pelo WhatsApp.', 'We, the Ubolo team, deliver it ourselves. Outside these areas, message us on WhatsApp.')}</p>
         ${input('street', T('Morada', 'Address'), 'type="text" autocomplete="street-address" placeholder="' + T('Rua, número, andar', 'Street, number, floor') + '"')}
         <div class="field-row">
           ${input('postcode', T('Código postal', 'Postcode'), 'type="text" inputmode="numeric" autocomplete="postal-code" placeholder="0000-000" maxlength="8"')}
@@ -394,7 +404,7 @@
       </section>
       <section class="drawer-step" aria-labelledby="stepPay">
         <h3 id="stepPay">${T('Pagamento', 'Payment')}</h3>
-        <fieldset class="field"><legend class="sr">${T('Pagamento', 'Payment')}</legend>${payOpts.map(o => `<label class="check"><input type="radio" name="pay" value="${o[0]}"${pay === o[0] ? ' checked' : ''}>${o[1]}</label>`).join('')}</fieldset>
+        <fieldset class="field"><legend class="sr">${T('Pagamento', 'Payment')}</legend>${payOpts.map(o => `<label class="check"><input type="radio" name="pay" value="${o[0]}"${payNow() === o[0] ? ' checked' : ''}>${o[1]}</label>`).join('')}</fieldset>
       </section>`);
     const feeText = mode === 'pickup' ? T('Grátis', 'Free') : (mode === 'home' && zone ? (t.fee ? eur(t.fee) : T('Grátis', 'Free')) : T('Por escolher', 'Not chosen yet'));
     const missing = Object.keys(errors).length;
@@ -412,7 +422,7 @@
     const pc = info.postcode.trim().replace(/^(\d{4})(\d{3})$/, '$1-$2');
     const z = ZONES.find(x => x.id === zone);
     const p = PICKUPS.find(x => x.id === point);
-    const payName = { mbway: 'MB WAY', mb: T('Referência Multibanco', 'Multibanco reference'), card: T('Cartão ou Apple Pay', 'Card or Apple Pay') }[pay];
+    const payName = { mbway: 'MB WAY', mb: T('Referência Multibanco', 'Multibanco reference'), card: T('Cartão, Apple Pay ou Google Pay', 'Card, Apple Pay or Google Pay') }[payNow()];
     const edit = `<button type="button" class="link" data-back>${T('Alterar', 'Change')}</button>`;
     $('#dbody').innerHTML = `<div class="review">
       <section class="review-block"><h3>${T('Bolos', 'Cakes')}</h3>
@@ -484,7 +494,7 @@
   function checkout() {
     // Simulated payment: nothing is sent or charged.
     const t = totals();
-    const msg = { mbway: T('Enviámos um pedido MB WAY', 'We sent an MB WAY request'), mb: T('Gerámos a referência Multibanco', 'We generated the Multibanco reference'), card: T('Pagamento com cartão', 'Card payment') }[pay];
+    const msg = { mbway: T('Enviámos um pedido MB WAY', 'We sent an MB WAY request'), mb: T('Gerámos a referência Multibanco', 'We generated the Multibanco reference'), card: T('Pagamento com cartão', 'Card payment') }[payNow()];
     const when = fmtDate(DATES[day]);
     const pc = info.postcode.trim().replace(/^(\d{4})(\d{3})$/, '$1-$2');
     const where = mode === 'home'
@@ -509,6 +519,7 @@
     $$('[data-i18n-aria]').forEach(el => { const v = I18N[el.dataset.i18nAria]; if (v) el.setAttribute('aria-label', L(v)); });
     $$('[data-fee]').forEach(el => { el.textContent = eur(+el.dataset.fee); });
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    $$('[data-wa]').forEach(a => { a.href = 'https://wa.me/351910523903?text=' + encodeURIComponent(L(I18N[a.dataset.wa])); });
     if (prepFrame.classList.contains('playing')) prepPlay.textContent = L(I18N.stopPrep);
     renderFills(); renderLids(); renderBuy(); renderCart(); renderReviews();
   }
@@ -607,13 +618,6 @@
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.lang) { lang = b.dataset.lang; store.set('ubolo-lang', lang); applyLang(); }
-    else if (b.classList.contains('lid')) {
-      setBox(b.dataset.box);
-      const tab = $(`input[name="box"][value="${box}"]`);
-      $('#colecao').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      tab.focus({ preventScroll: true });
-      announce(T(`Caixa ${boxOf(box).label} escolhida.`, `${boxOf(box).label} box chosen.`));
-    }
     else if (b.id === 'orderGo') { if (configOpen) closeConfig(); else openConfig({}); }
     else if (b.id === 'giftGo') { gift = true; openConfig({ scroll: true, scrollTo: '#colecao', focus: '#ded' }); }
     else if (b.id === 'mgo') openConfig({ scroll: true, scrollTo: '#colecao' });
@@ -670,6 +674,17 @@
       bar.setAttribute('aria-hidden', String(!on));
       mgo.tabIndex = on ? 0 : -1;
     }).observe($('#colecao'));
+  }
+
+  // Floating WhatsApp: once the first screen has scrolled away.
+  const waFloat = $('#waFloat'), heroEl = $('.hero');
+  if (waFloat && heroEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => waFloat.classList.toggle('on', !en.isIntersecting), { rootMargin: '0px 0px -40% 0px' }).observe(heroEl);
+  } else if (waFloat) waFloat.classList.add('on');
+  // …and out of the way over the footer, which has the contacts.
+  const footEl = $('.site-footer');
+  if (waFloat && footEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => waFloat.classList.toggle('at-foot', en.isIntersecting)).observe(footEl);
   }
 
   const giftPic = $('[data-gift-pic]');
@@ -740,19 +755,6 @@
         hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
       }, { passive: true });
       if (hero) hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
-
-      // Box lids lean towards the pointer.
-      document.addEventListener('pointermove', e => {
-        const top = e.target.closest && e.target.closest('.lid-top');
-        if (!top) return;
-        const r = top.getBoundingClientRect();
-        top.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + 'deg');
-        top.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2) + 'deg');
-      }, { passive: true });
-      document.addEventListener('pointerout', e => {
-        const top = e.target.closest && e.target.closest('.lid-top');
-        if (top && !top.contains(e.relatedTarget)) { top.style.removeProperty('--rx'); top.style.removeProperty('--ry'); }
-      }, { passive: true });
     }
   }
 
