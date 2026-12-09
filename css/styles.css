@@ -57,7 +57,7 @@ legend { padding: 0; }
   font-family: var(--serif); font-style: italic; font-weight: 450; font-size: 22px; line-height: 1;
   text-decoration: none; transition: background-color .2s, transform .2s var(--ease);
 }
-.btn-olive { background: var(--olive); color: var(--cream); }
+.btn-olive { background: var(--olive); color: var(--cream); text-shadow: 0 0 .45px currentColor, 0 1px 2px rgb(25 20 0 / .45); }
 .btn-olive:hover { background: var(--olive-2); }
 .btn-cream { background: var(--cream); color: var(--wine); }
 .btn-cream:hover { background: #fff6ea; }
@@ -377,11 +377,12 @@ textarea:focus, input:focus, select:focus { border-color: var(--wine); }
 .occasions { padding: calc(40 * var(--u)) calc(36 * var(--u)) calc(110 * var(--u)); }
 .gift { display: grid; grid-template-columns: calc(560 * var(--u)) 1fr; gap: calc(64 * var(--u)); align-items: center; }
 .gift-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; box-shadow: -4px 8px 18px rgb(70 30 20 / .18); }
-.gift-photo { cursor: pointer; }
+.gift-photo { cursor: pointer; display: block; overflow: hidden; }
 .gift-text { display: grid; gap: 20px; justify-items: start; }
 .more { display: grid; grid-template-columns: calc(250 * var(--u)) 1fr 1fr; gap: calc(40 * var(--u)); margin-top: calc(96 * var(--u)); padding-top: 34px; border-top: 1px solid rgb(112 21 40 / .35); }
 .more-title { font-family: var(--serif); font-stretch: 62.5%; font-size: max(30px, calc(44 * var(--u))); line-height: 1; }
 .more-item { display: grid; grid-template-columns: calc(130 * var(--u)) 1fr; gap: 20px; align-items: start; }
+.more-item picture { display: block; overflow: hidden; }
 .more-item img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .more-item h3 { font-family: var(--serif); font-style: italic; font-size: 22px; margin-bottom: 6px; }
 .more-item p { font-size: 15px; margin-bottom: 10px; }
@@ -551,14 +552,15 @@ fieldset[aria-invalid="true"] .opt > span { border-color: var(--error); }
   .hd-nav a, .cart-link { font-size: 15px; }
   .wordmark { font-size: 30px; }
 
-  /* Hero: title and order first, the art underneath */
-  .hero { height: auto; padding-top: 28px; padding-bottom: 34px; }
-  .hero-copy { position: relative; left: 0; top: 0; }
-  .hero h1 { font-size: min(118px, 30cqw); line-height: .79; }
-  .hero-go { position: relative; top: 0; margin-top: 26px; width: min(280px, 100%); height: 54px; font-size: 23px; }
-  .hero-art { --fu: calc((100cqw - 36px) * .82 / 494); position: relative; left: 0; top: 0; margin-top: 30px; width: calc(584 * var(--fu)); }
-  .hero-branch { left: -30px; top: auto; bottom: -10px; width: 82cqw; rotate: -11deg; z-index: 1; }
-  .hero-art { z-index: 2; }
+  /* Hero, stacked: the title across the full width, «Encomendar» under it, then the art across the full width.
+     The branch sits lower, half under the art and half below it, so it shows. */
+  .hero { --cw: calc(100cqw - 36px); height: auto; padding: 24px 18px calc(var(--cw) * .5); }
+  .hero-copy { position: relative; z-index: 3; left: 0; top: 0; }
+  /* «chocolate», the longest line, is 2.2 × the font size wide once compressed; at 2.6 it fills about 85 % of the width */
+  .hero h1 { font-size: calc(var(--cw) / 2.6); line-height: .8; }
+  .hero-go { position: relative; top: 0; margin-top: 22px; width: 100%; height: 54px; padding: 0; font-size: 22px; }
+  .hero-art { --fu: calc(var(--cw) / 584); position: relative; z-index: 2; left: 0; right: auto; top: 0; margin: 26px 0 0; width: calc(584 * var(--fu)); }
+  .hero-branch { left: -30px; top: auto; bottom: 4px; width: 92cqw; rotate: -7deg; z-index: 1; }
 
   .collection { width: auto; margin-inline: 10px; }
   .collection > .sheet { width: auto; margin-left: 0; padding-inline: 8px; }
