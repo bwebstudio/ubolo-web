@@ -185,8 +185,14 @@
 
 <!-- Opiniões: only real ones, from REVIEWS in js/app.js. The section stays hidden while that list is empty. -->
 <section class="reviews sheet" id="opinioes" aria-labelledby="reviewsTitle" hidden>
-  <h2 id="reviewsTitle" class="title" data-i18n="reviewsTitle">O que dizem</h2>
-  <ul class="reviews-list" id="reviewsList"></ul>
+  <div class="reviews-head">
+    <h2 id="reviewsTitle" class="title" data-i18n="reviewsTitle">O que dizem</h2>
+    <div class="rev-nav">
+      <button type="button" class="rev-btn" id="revPrev" aria-controls="reviewsList" aria-label="Opinião anterior" data-i18n-aria="revPrev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="rev-btn" id="revNext" aria-controls="reviewsList" aria-label="Opinião seguinte" data-i18n-aria="revNext"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <ul class="reviews-list" id="reviewsList" tabindex="0" aria-label="Opiniões de clientes" data-i18n-aria="revList"></ul>
 </section>
 
 <!-- 6. Occasions: gift, special editions, events -->

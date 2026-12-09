@@ -129,7 +129,7 @@ legend { padding: 0; }
 .hero-band {
   position: absolute; left: calc(470 * var(--fu)); top: calc(10 * var(--fu));
   width: calc(114 * var(--fu)); height: calc(890 * var(--fu));
-  background: #68652E url(../img/caixa/ondas-oliva.svg) 0 0 / calc(114 * var(--fu)) auto repeat-y;
+  background: #68652E url(../img/caixa/ondas-oliva-tira.svg) 0 0 / calc(114 * var(--fu)) auto repeat-y;
   box-shadow: 3px 5px 10px rgb(70 30 20 / .16);
 }
 .folio {
@@ -337,7 +337,7 @@ textarea:focus, input:focus, select:focus { border-color: var(--wine); }
 .kitchen-media { position: relative; cursor: pointer; aspect-ratio: 4 / 5; }
 .kitchen-media::before {
   content: ""; position: absolute; top: 3%; bottom: 3%; left: -24%; width: 30%; z-index: 0;
-  background: #68652E url(../img/caixa/ondas-oliva.svg) 0 0 / 100% auto repeat-y;
+  background: #68652E url(../img/caixa/ondas-oliva-tira.svg) 0 0 / 100% auto repeat-y;
   box-shadow: -3px 5px 10px rgb(70 30 20 / .16);
 }
 .kitchen-media picture, .kitchen-media img, .kitchen-media video {
@@ -359,11 +359,26 @@ textarea:focus, input:focus, select:focus { border-color: var(--wine); }
 .reviews .title { color: rgb(248 234 213 / var(--on)); }
 .reviews .reviews-list blockquote p { color: rgb(248 234 213 / var(--on)); text-shadow: 0 0 .45px currentColor, 0 1px 2px rgb(30 25 5 / calc(.25 * var(--on))); }
 .reviews .who { color: rgb(248 234 213 / calc(.78 * var(--on))); }
-.reviews-list { list-style: none; margin: calc(40 * var(--u)) 0 0; padding: 0; display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px calc(80 * var(--u)); }
-.reviews-list li:first-child { grid-row: span 2; }
+.reviews-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.rev-nav { display: flex; gap: 10px; padding-bottom: 8px; }
+.rev-nav[hidden] { display: none; }
+.rev-btn { width: 46px; height: 46px; padding: 11px; border-radius: 50%; border: 1px solid rgb(248 234 213 / calc(.7 * var(--on))); background: transparent; color: rgb(248 234 213 / var(--on)); cursor: pointer; transition: background-color .25s, color .25s, opacity .25s; }
+.rev-btn svg { display: block; width: 100%; height: 100%; }
+.rev-btn:hover:not(:disabled) { background: var(--cream); color: var(--olive); }
+.rev-btn:disabled { opacity: .35; cursor: default; }
+.rev-btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.reviews-list {
+  list-style: none; margin: calc(40 * var(--u)) 0 0; padding: 0 0 6px; display: grid; grid-auto-flow: column;
+  --gap: calc(48 * var(--u)); column-gap: var(--gap); grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.reviews-list::-webkit-scrollbar { display: none; }
+.reviews-list:focus-visible { outline: 2px solid var(--cream); outline-offset: 6px; }
+.reviews-list li { scroll-snap-align: start; display: flex; flex-direction: column; padding-top: 22px; border-top: 1px solid rgb(248 234 213 / calc(.45 * var(--on))); }
+.reviews-list li blockquote { flex: 1; }
+.rev-src { align-self: flex-start; margin-top: 8px; font-size: 13px; color: rgb(248 234 213 / calc(.85 * var(--on))); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .reviews-list blockquote { margin: 0; }
 .reviews-list blockquote p { font-family: var(--sans); font-weight: 500; color: var(--wine); font-size: max(17px, calc(20 * var(--u))); line-height: 1.45; }
-.reviews-list li:first-child blockquote p { font-size: max(20px, calc(27 * var(--u))); line-height: 1.35; }
 .who { margin-top: 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- Occasions ---------- */
@@ -385,7 +400,7 @@ textarea:focus, input:focus, select:focus { border-color: var(--wine); }
 /* ---------- Delivery ---------- */
 
 .delivery { background: var(--paper-2); border-top: 1px solid var(--wine); position: relative; }
-.delivery::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: max(14px, calc(30 * var(--u))); background: #68652E url(../img/caixa/ondas-oliva.svg) 0 0 / 100% auto repeat-y; }
+.delivery::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: max(14px, calc(30 * var(--u))); background: #68652E url(../img/caixa/ondas-oliva-tira.svg) 0 0 / 100% auto repeat-y; }
 .delivery-in { display: grid; grid-template-columns: 1fr calc(440 * var(--u)); gap: calc(80 * var(--u)); padding: calc(90 * var(--u)) calc(36 * var(--u)) calc(90 * var(--u)) calc(76 * var(--u)); }
 .delivery-text { display: grid; gap: 14px; justify-items: start; align-content: start; }
 .delivery-text .title { margin-bottom: 10px; }
@@ -616,9 +631,8 @@ fieldset[aria-invalid="true"] .opt > span { border-color: var(--error); }
   .kitchen-quote { font-size: 19px; }
 
   .reviews { padding: 56px 18px; }
-  .reviews-list { grid-template-columns: 1fr; gap: 30px; margin-top: 26px; }
-  .reviews-list li:first-child { grid-row: auto; }
-  .reviews-list li:first-child blockquote p { font-size: 20px; }
+  .reviews-list { --gap: 18px; grid-auto-columns: 84%; margin-top: 26px; }
+  .rev-btn { width: 42px; height: 42px; padding: 10px; }
   .reviews-list blockquote p { font-size: 17px; }
 
   .occasions { padding: 24px 18px 64px; }

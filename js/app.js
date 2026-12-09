@@ -19,17 +19,22 @@
   // Box illustrations: data/coleccion.json links each one to its art and its band.
   // This copy is only used if that file cannot be read (for example, when the page is opened from disk).
   let BOXES = [
-    { id: 'cacau', label: 'Cacau', art: 'img/caixa/cacau', artWidth: 720, pattern: 'img/caixa/damero-cacau.svg', edge: 'img/caixa/damero-borde.svg', color: '#681629' },
-    { id: 'maracuja', label: 'Maracujá', art: 'img/caixa/maracuja', artWidth: 625, pattern: 'img/caixa/rayas-maracuja.svg', edge: 'img/caixa/rayas-maracuja.svg', color: '#28331E' },
-    { id: 'laranjeira', label: 'Laranjeira', art: 'img/caixa/laranjeira', artWidth: 625, pattern: 'img/caixa/rombos-laranjeira.svg', edge: 'img/caixa/rombos-laranjeira.svg', color: '#142137' },
-    { id: 'figueira', label: 'Figueira', art: 'img/caixa/figueira', artWidth: 625, pattern: 'img/caixa/ondas-figueira.svg', edge: 'img/caixa/ondas-figueira.svg', color: '#963D2B' },
+    { id: 'cacau', label: 'Cacau', art: 'img/caixa/cacau', artWidth: 720, pattern: 'img/caixa/damero-cacau-tira.svg', edge: 'img/caixa/damero-borde.svg', color: '#681629' },
+    { id: 'maracuja', label: 'Maracujá', art: 'img/caixa/maracuja', artWidth: 625, pattern: 'img/caixa/rayas-maracuja-tira.svg', edge: 'img/caixa/rayas-maracuja.svg', color: '#28331E' },
+    { id: 'laranjeira', label: 'Laranjeira', art: 'img/caixa/laranjeira', artWidth: 625, pattern: 'img/caixa/rombos-laranjeira-tira.svg', edge: 'img/caixa/rombos-laranjeira.svg', color: '#142137' },
+    { id: 'figueira', label: 'Figueira', art: 'img/caixa/figueira', artWidth: 625, pattern: 'img/caixa/ondas-figueira-tira.svg', edge: 'img/caixa/ondas-figueira.svg', color: '#963D2B' },
   ];
-  // Customer reviews. Only real ones, with the customer's permission: text in PT and EN, name, town.
+  // Customer reviews. Only real ones, with the customer's permission, or public Instagram posts quoted word for word.
+  // text: [PT, EN]; Instagram quotes keep their original wording in both. handle: the original user, kept even when
+  // the credit shown is shorter. via: 'story' (shared on Instagram) or 'comment' (comment on Instagram), with its link.
   // While this list is empty, the section does not appear.
   const REVIEWS = [
-    { text: ['É o meu bolo favorito. Cremoso por dentro, intenso sem ser pesado. Pedimos o grande para um jantar e não sobrou nada.', 'My favourite cake. Creamy inside, intense without being heavy. We ordered the large one for a dinner and nothing was left.'], name: 'Lucila Marzocchini', place: 'Estoril' },
-    { text: ['Ofereci um Ubolo no aniversário da minha mãe. A caixa e o cartão escrito à mão fizeram toda a diferença.', 'I gave a Ubolo for my mother’s birthday. The box and the handwritten card made all the difference.'], name: 'Leonardo Sanchez', place: 'Cascais' },
+    { text: ['Lo compré en una visita a Cascais y desde entonces es mi favorito. Cada vez que vuelvo, me llevo uno.', 'I bought it on a visit to Cascais and it has been my favourite ever since. Every time I come back, I take one home.'], name: 'Lucila Marzocchini', place: 'Madrid' },
+    { text: ['O que mais gostei foi da textura. É denso, mas derrete na boca. É daqueles bolos de que apetece cortar mais uma fatia.', 'What I liked most was the texture. It is dense, but it melts in your mouth. It is one of those cakes you want another slice of.'], name: 'Jaime Pinto', place: 'Estoril' },
     { text: ['Já provei muitos bolos de chocolate e este é diferente: textura de trufa e cacau de verdade.', 'I have tried many chocolate cakes and this one is different: a truffle texture and real cocoa.'], name: 'Madalena Carvalho', place: 'Palmela' },
+    { text: ['o melhor bolo de chocolate que provei nos últimos tempos', 'o melhor bolo de chocolate que provei nos últimos tempos'], name: 'Susana', handle: '@susanagodinhoantunes', via: 'story', url: 'https://www.instagram.com/stories/highlights/17982012577687807/' },
+    { text: ['o teu ubolo é o máximo', 'o teu ubolo é o máximo'], name: '@rialeitao', handle: '@rialeitao', via: 'comment', url: 'https://www.instagram.com/p/Cml-ZlPsRPP/' },
+    { text: ['Delícia!!!!', 'Delícia!!!!'], name: '@pablovillarrealgarcia', handle: '@pablovillarrealgarcia', via: 'story', url: 'https://www.instagram.com/stories/highlights/17982012577687807/' },
   ];
   // Delivered by the Ubolo team itself.
   const ZONES = [
@@ -114,6 +119,9 @@
     contactTitle: ['Ainda com dúvidas?', 'Still have a question?'],
     contactText: ['Escreva-nos pelo WhatsApp ou por email e ajudamos com a sua encomenda.', 'Message us on WhatsApp or by email and we will help with your order.'],
     waLabel: ['Escrever no WhatsApp', 'Message us on WhatsApp'],
+    revPrev: ['Opinião anterior', 'Previous review'],
+    revNext: ['Opinião seguinte', 'Next review'],
+    revList: ['Opiniões de clientes', 'Customer reviews'],
     mailLabel: ['Escrever um email', 'Send an email'],
     waFloat: ['Falar connosco pelo WhatsApp', 'Chat with us on WhatsApp'],
     waHello: ['Olá! Tenho uma pergunta sobre o Ubolo.', 'Hello! I have a question about Ubolo.'],
@@ -527,9 +535,29 @@
   function renderReviews() {
     const sec = $('#opinioes');
     sec.hidden = !REVIEWS.length;
-    $('#reviewsList').innerHTML = REVIEWS.map(r =>
-      `<li><blockquote><p>${L(['«', '“'])}${esc(L(r.text))}${L(['»', '”'])}</p></blockquote><p class="who">${esc(r.name)}${r.place ? ', ' + esc(r.place) : ''}</p></li>`).join('');
+    const via = { story: T('Partilhado no Instagram', 'Shared on Instagram'), comment: T('Comentário no Instagram', 'Comment on Instagram') };
+    $('#reviewsList').innerHTML = REVIEWS.map((r, i) =>
+      `<li aria-roledescription="${T('opinião', 'review')}" aria-label="${i + 1} / ${REVIEWS.length}"><blockquote><p>${L(['«', '“'])}${esc(L(r.text))}${L(['»', '”'])}</p></blockquote>
+        <p class="who">${esc(r.name)}${r.place ? ', ' + esc(r.place) : ''}</p>
+        ${r.url ? `<a class="rev-src" href="${esc(r.url)}" rel="noopener">${via[r.via] || 'Instagram'}<span aria-hidden="true"> ↗</span></a>` : ''}</li>`).join('');
+    requestAnimationFrame(updateRevNav);
   }
+
+  // Reviews carousel: the list scrolls sideways (swipe, trackpad or the arrows), one review at a time.
+  function revStep() {
+    const list = $('#reviewsList'), li = list.querySelector('li');
+    return li ? li.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 0) : list.clientWidth;
+  }
+  function updateRevNav() {
+    const list = $('#reviewsList'), max = list.scrollWidth - list.clientWidth;
+    $('#revPrev').disabled = list.scrollLeft <= 2;
+    $('#revNext').disabled = list.scrollLeft >= max - 2;
+    $('.rev-nav').hidden = max <= 2;
+  }
+  $('#revPrev').addEventListener('click', () => $('#reviewsList').scrollBy({ left: -revStep(), behavior: reduce ? 'auto' : 'smooth' }));
+  $('#revNext').addEventListener('click', () => $('#reviewsList').scrollBy({ left: revStep(), behavior: reduce ? 'auto' : 'smooth' }));
+  $('#reviewsList').addEventListener('scroll', () => requestAnimationFrame(updateRevNav), { passive: true });
+  addEventListener('resize', updateRevNav, { passive: true });
 
   /* ---------- Teresa: the clip plays inside its own frame ---------- */
 

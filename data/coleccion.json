@@ -4,7 +4,7 @@
     "label": "Cacau",
     "art": "img/caixa/cacau",
     "artWidth": 720,
-    "pattern": "img/caixa/damero-cacau.svg",
+    "pattern": "img/caixa/damero-cacau-tira.svg",
     "edge": "img/caixa/damero-borde.svg",
     "color": "#681629"
   },
@@ -13,7 +13,7 @@
     "label": "Maracujá",
     "art": "img/caixa/maracuja",
     "artWidth": 625,
-    "pattern": "img/caixa/rayas-maracuja.svg",
+    "pattern": "img/caixa/rayas-maracuja-tira.svg",
     "edge": "img/caixa/rayas-maracuja.svg",
     "color": "#28331E"
   },
@@ -22,7 +22,7 @@
     "label": "Laranjeira",
     "art": "img/caixa/laranjeira",
     "artWidth": 625,
-    "pattern": "img/caixa/rombos-laranjeira.svg",
+    "pattern": "img/caixa/rombos-laranjeira-tira.svg",
     "edge": "img/caixa/rombos-laranjeira.svg",
     "color": "#142137"
   },
@@ -31,7 +31,7 @@
     "label": "Figueira",
     "art": "img/caixa/figueira",
     "artWidth": 625,
-    "pattern": "img/caixa/ondas-figueira.svg",
+    "pattern": "img/caixa/ondas-figueira-tira.svg",
     "edge": "img/caixa/ondas-figueira.svg",
     "color": "#963D2B"
   }
