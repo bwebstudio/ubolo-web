@@ -16,14 +16,22 @@
     ['pistacio', ['Pistácio', 'Pistachio']],
     ['frutos', ['Frutos vermelhos', 'Red berries']],
   ];
-  // Customer reviews. Only real ones, with the customer's permission: text in PT and EN, first name, town.
-  // Example: { text: ['O melhor bolo de chocolate que já comi.', 'The best chocolate cake I have ever had.'], name: 'Ana', place: 'Cascais' },
+  // Box illustrations: data/coleccion.json links each one to its art and its band.
+  // This copy is only used if that file cannot be read (for example, when the page is opened from disk).
+  let BOXES = [
+    { id: 'cacau', label: 'Cacau', art: 'img/caixa/cacau', artWidth: 720, pattern: 'img/caixa/damero-cacau.svg', edge: 'img/caixa/damero-borde.svg', color: '#681629' },
+    { id: 'maracuja', label: 'Maracujá', art: 'img/caixa/maracuja', artWidth: 625, pattern: 'img/caixa/rayas-maracuja.svg', edge: 'img/caixa/rayas-maracuja.svg', color: '#28331E' },
+    { id: 'laranjeira', label: 'Laranjeira', art: 'img/caixa/laranjeira', artWidth: 625, pattern: 'img/caixa/rombos-laranjeira.svg', edge: 'img/caixa/rombos-laranjeira.svg', color: '#142137' },
+    { id: 'figueira', label: 'Figueira', art: 'img/caixa/figueira', artWidth: 625, pattern: 'img/caixa/ondas-figueira.svg', edge: 'img/caixa/ondas-figueira.svg', color: '#963D2B' },
+  ];
+  // Customer reviews. Only real ones, with the customer's permission: text in PT and EN, name, town.
   // While this list is empty, the section does not appear.
   const REVIEWS = [
     { text: ['É o meu bolo favorito. Cremoso por dentro, intenso sem ser pesado. Pedimos o grande para um jantar e não sobrou nada.', 'My favourite cake. Creamy inside, intense without being heavy. We ordered the large one for a dinner and nothing was left.'], name: 'Lucila Marzocchini', place: 'Estoril' },
-    { text: ['Ofereci um Ubolo no aniversário da minha mãe. A caixa e o cartão escrito à mão fizeram toda a diferença.', 'I gave a Ubolo for my mother\u2019s birthday. The box and the handwritten card made all the difference.'], name: 'Leonardo Sanchez', place: 'Cascais' },
+    { text: ['Ofereci um Ubolo no aniversário da minha mãe. A caixa e o cartão escrito à mão fizeram toda a diferença.', 'I gave a Ubolo for my mother’s birthday. The box and the handwritten card made all the difference.'], name: 'Leonardo Sanchez', place: 'Cascais' },
     { text: ['Já provei muitos bolos de chocolate e este é diferente: textura de trufa e cacau de verdade.', 'I have tried many chocolate cakes and this one is different: a truffle texture and real cocoa.'], name: 'Madalena Carvalho', place: 'Palmela' },
   ];
+  // Delivered by the Ubolo team itself.
   const ZONES = [
     { id: 'co', n: ['Cascais e Oeiras', 'Cascais and Oeiras'], fee: 0 },
     { id: 'st', n: ['Setúbal', 'Setúbal'], fee: 0 },
@@ -38,39 +46,51 @@
   const LEAD_DAYS = 2;
 
   const I18N = {
-    skip: ['Ir para a loja', 'Skip to the shop'],
+    skip: ['Ir para a encomenda', 'Skip to ordering'],
     menu: ['Menu', 'Menu'],
+    home: ['Ubolo, início', 'Ubolo, home'],
     navCake: ['O bolo', 'The cake'],
-    navGift: ['Oferecer', 'Gifts'],
+    navCollection: ['A coleção', 'The collection'],
     cart: ['Carrinho', 'Cart'],
-    shopTitle: ['Bolo de chocolate trufado', 'Truffle chocolate cake'],
-    taste: ['Intenso, cremoso e aveludado.', 'Intense, creamy and velvety.'],
-    byTeresa: ['A receita de Teresa Xavier', 'Teresa Xavier’s recipe'],
-    leadTime: ['Encomendas com 48 h de antecedência', 'Orders 48 hours in advance'],
-    seeDelivery: ['Ver entregas', 'See delivery'],
+    heroL1: ['Bolo de', 'Truffle'],
+    heroL2: ['chocolate', 'chocolate'],
+    heroL3: ['trufado.', 'cake.'],
+    heroAlt: ['Ubolo, um bolo de chocolate trufado baixo, polvilhado de cacau, com uma fatia retirada', 'Ubolo, a low truffle chocolate cake dusted with cocoa, with one slice taken out'],
+    collTitle: ['Encomendar um Ubolo', 'Order a Ubolo'],
+    boxLegend: ['Caixa ilustrada', 'Illustrated box'],
+    boxIncluded: ['incluída', 'included'],
+    seeBoxes: ['Ver as caixas', 'See the boxes'],
+    sizeLegend: ['Escolha o tamanho', 'Choose the size'],
     small: ['Pequeno', 'Small'],
     large: ['Grande', 'Large'],
     slices8: ['8 fatias', '8 slices'],
     slices16: ['16 fatias', '16 slices'],
-    smallAlt: ['Ubolo Pequeno num prato de vidro verde', 'Small Ubolo on a green glass stand'],
-    largeAlt: ['Ubolo Grande num prato de vidro verde', 'Large Ubolo on a green glass stand'],
-    choose: ['Escolher', 'Choose'],
-    sizeLegend: ['Tamanho', 'Size'],
-    addFill: ['Adicionar recheio (+10 €)', 'Add a filling (+€10)'],
-    fillLegend: ['Recheio', 'Filling'],
+    order: ['Encomendar', 'Order'],
+    fillPick: ['Recheio', 'Filling'],
+    fillHint: ['Opcional, +10 €. A fotografia é ilustrativa.', 'Optional, +€10. The photo is illustrative.'],
+    noFill: ['Sem recheio', 'No filling'],
     isGift: ['É para oferecer', 'It’s a gift'],
     dedLabel: ['Dedicatória para o cartão', 'Message for the card'],
     total: ['Total', 'Total'],
     addToCart: ['Adicionar ao carrinho', 'Add to cart'],
     notice: ['48 h de antecedência', '48 h notice'],
+    seeDelivery: ['Entregas e recolhas', 'Delivery and pick-up'],
     ingredientsLink: ['Ingredientes e alérgenos', 'Ingredients and allergens'],
     close: ['Fechar', 'Close'],
-    diptychLabel: ['O primeiro corte e Para oferecer', 'The first cut and To give'],
+    fillNote: ['Fotografia ilustrativa. A decoração pode variar.', 'Illustrative photo. The decoration may vary.'],
+    boxesTitle: ['Quatro caixas, o mesmo bolo.', 'Four boxes, one cake.'],
+    boxesLead: ['Cada Ubolo segue numa caixa ilustrada, com a sua faixa. A ilustração muda; o bolo é sempre o mesmo. Escolha a sua ao encomendar.', 'Every Ubolo goes in an illustrated box with its own band. The illustration changes; the cake is always the same. Choose yours when you order.'],
+    cakeTitle: ['Intenso, cremoso e aveludado.', 'Intense, creamy and velvety.'],
+    cakeLead: ['Um bolo de chocolate trufado, baixo e denso, feito à mão por encomenda. A receita é de Teresa Xavier.', 'A low, dense truffle chocolate cake, made by hand to order. The recipe is Teresa Xavier’s.'],
+    factSizes: ['Tamanhos', 'Sizes'],
+    factFills: ['Recheios, +10 €', 'Fillings, +€10'],
+    factLead: ['Antecedência', 'Notice'],
+    factKeep: ['Conservação', 'Keeping'],
     cutAlt: ['Uma fatia de Ubolo com uma framboesa, com o interior cremoso à vista', 'A slice of Ubolo with a raspberry, its creamy centre showing'],
     firstCut: ['O primeiro corte', 'The first cut'],
-    giftAlt: ['Caixa kraft com laço, o Ubolo e um cartão escrito à mão: «Um bolo de chocolate para partilhar.»', 'Kraft box with a ribbon, the Ubolo and a handwritten card: “Um bolo de chocolate para partilhar.”'],
+    giftAlt: ['O Ubolo na caixa aberta com a ilustração de cacau, ao lado da caixa fechada com a faixa e um cartão escrito à mão: «Para ti, com carinho.»', 'The Ubolo in its open box with the cacao illustration, next to the closed box with its band and a handwritten card: “Para ti, com carinho.”'],
     giftTitle: ['Para oferecer', 'To give'],
-    giftLead: ['Numa caixa kraft com laço, e as suas palavras no cartão.', 'In a kraft box with a ribbon, and your words on the card.'],
+    giftLead: ['Escolha a ilustração da caixa e escreva a dedicatória: segue num cartão, com o bolo.', 'Choose the box illustration and write your message: it goes on a card, with the cake.'],
     giveUbolo: ['Oferecer um Ubolo', 'Give a Ubolo'],
     reviewsTitle: ['O que dizem', 'What people say'],
     quote: ['«O chocolate sempre foi a minha perdição. Provei bolos de chocolate pelo mundo inteiro e fiz o Ubolo para ser o melhor de todos.»', '“Chocolate has always been my weakness. I tasted chocolate cakes all over the world and made Ubolo to be the best of them.”'],
@@ -79,8 +99,6 @@
     training: ['Teresa Xavier formou-se no Le Cordon Bleu e como Mestra Chocolateira na academia Callebaut, na Bélgica.', 'Teresa Xavier trained at Le Cordon Bleu and as a Master Chocolatier at the Callebaut academy in Belgium.'],
     watchPrep: ['Ver a preparação', 'Watch the preparation'],
     stopPrep: ['Parar o vídeo', 'Stop the video'],
-    fillNote: ['Fotografia ilustrativa. A decoração pode variar.', 'Illustrative photo. The decoration may vary.'],
-    cursorChoose: ['Escolher', 'Choose'],
     cursorGift: ['Oferecer', 'Gift it'],
     cursorPlay: ['Ver', 'Play'],
     cursorStop: ['Parar', 'Stop'],
@@ -94,7 +112,7 @@
     eventsAlt: ['Ubolo com framboesas, cortado e servido em pratos', 'Ubolo with raspberries, sliced and served on plates'],
     askInstagram: ['Perguntar pelo Instagram', 'Ask on Instagram'],
     delTitle: ['Entregas e recolhas', 'Delivery and pick-up'],
-    delP1: ['Entregamos em casa, na morada que indicar ao encomendar.', 'We deliver to your door, at the address you give when you order.'],
+    delP1: ['Entregamos em casa, na morada que indicar ao encomendar. A entrega é feita pela própria equipa Ubolo.', 'We deliver to your door, at the address you give when you order. The Ubolo team delivers it in person.'],
     delP2: ['Se preferir, pode recolher o seu Ubolo sem custo no Casino Estoril ou em Pinhal Novo.', 'If you prefer, you can collect your Ubolo free of charge at Casino Estoril or in Pinhal Novo.'],
     delP3: ['Cada Ubolo é feito à mão por encomenda, com 48 h de antecedência. No carrinho, escolha entrega ou recolha e o dia.', 'Every Ubolo is made by hand to order, with 48 hours’ notice. In the cart, choose delivery or pick-up and the day.'],
     feesHome: ['Entrega em casa', 'Home delivery'],
@@ -103,6 +121,8 @@
     zoneCO: ['Cascais e Oeiras', 'Cascais and Oeiras'],
     zoneLX: ['Lisboa', 'Lisbon'],
     freeCap: ['Grátis', 'Free'],
+    payLabel: ['Pagamento', 'Payment'],
+    payMethods: ['MB WAY, referência Multibanco, cartão ou Apple Pay', 'MB WAY, Multibanco reference, card or Apple Pay'],
     followUs: ['Siga-nos no Instagram', 'Follow us on Instagram'],
     instaStrip: ['Publicações do Ubolo no Instagram', 'Ubolo posts on Instagram'],
     igFlavours: ['Cinco Ubolos com coberturas diferentes: frutos vermelhos, pistácio, avelã e raspas de chocolate', 'Five Ubolos with different toppings: red berries, pistachio, hazelnut and chocolate shavings'],
@@ -119,23 +139,24 @@
     aPay: ['Com MB WAY, referência Multibanco, cartão ou Apple Pay.', 'With MB WAY, a Multibanco reference, card or Apple Pay.'],
     qDelivery: ['Entregam em casa? Posso recolher?', 'Do you deliver to my door? Can I collect?'],
     aDelivery: ['Sim. Entregamos na morada que indicar no carrinho: grátis em Cascais, Oeiras e Setúbal, e 10 € em Lisboa. Também pode recolher sem custo no Casino Estoril ou em Pinhal Novo (local a confirmar). Escolha a opção e o dia ao encomendar.', 'Yes. We deliver to the address you give in the cart: free in Cascais, Oeiras and Setúbal, and €10 in Lisbon. You can also collect free of charge at Casino Estoril or in Pinhal Novo (exact spot to be confirmed). Choose the option and the day when you order.'],
+    qBoxes: ['As caixas mudam o sabor?', 'Do the boxes change the flavour?'],
+    aBoxes: ['Não. As quatro ilustrações são desenhos da caixa. O bolo é o mesmo; o sabor só muda se escolher um recheio.', 'No. The four illustrations are box designs. The cake is the same; the flavour only changes if you choose a filling.'],
     qLarge: ['Fazem encomendas grandes?', 'Do you take large orders?'],
     aLarge: ['Para eventos, empresas ou várias unidades, fale connosco pelo Instagram. Confirmamos a disponibilidade para a sua data.', 'For events, companies or several cakes, message us on Instagram. We will confirm availability for your date.'],
     qIngr: ['Ingredientes e alérgenos', 'Ingredients and allergens'],
     aIngr1: ['O Ubolo leva chocolate e manteiga, por isso contém leite. Os recheios de doce de leite e de chocolate branco também contêm leite, e o de pistácio contém frutos de casca rija.', 'Ubolo is made with chocolate and butter, so it contains milk. The dulce de leche and white chocolate fillings also contain milk, and the pistachio filling contains tree nuts.'],
     aIngr2: ['Estamos a preparar a lista completa de ingredientes. Se tiver alguma alergia, fale connosco pelo Instagram antes de encomendar.', 'We are preparing the full ingredient list. If you have an allergy, please message us on Instagram before ordering.'],
     qGift: ['Como funciona a oferta?', 'How do gifts work?'],
-    aGift: ['Marque «É para oferecer» na encomenda. O Ubolo segue numa caixa kraft com laço e um cartão com a sua dedicatória, até 200 caracteres.', 'Tick “It’s a gift” when you order. The Ubolo goes in a kraft box with a ribbon and a card with your message, up to 200 characters.'],
+    aGift: ['Marque «É para oferecer» na encomenda e escreva a dedicatória, até 200 caracteres. Segue num cartão, com o bolo.', 'Tick “It’s a gift” when you order and write your message, up to 200 characters. It goes on a card, with the cake.'],
     footLine: ['Bolo de chocolate trufado, feito à mão por Teresa Xavier.', 'Truffle chocolate cake, made by hand by Teresa Xavier.'],
     footShop: ['Loja', 'Shop'],
     footHelp: ['Ajuda', 'Help'],
-    footPickup: ['Recolha', 'Pick-up'],
+    footReceive: ['Entrega e recolha', 'Delivery and pick-up'],
+    footZones: ['Entrega: Cascais, Oeiras e Setúbal grátis; Lisboa 10 €', 'Delivery: free in Cascais, Oeiras and Setúbal; Lisbon €10'],
     footContact: ['Contacto', 'Contact'],
     complaints: ['Livro de Reclamações', 'Complaints Book'],
     footFaq: ['Perguntas frequentes', 'FAQ'],
     photo: ['Fotografia: Mário Cerdeira', 'Photography: Mário Cerdeira'],
-    order: ['Encomendar', 'Order'],
-    yourOrder: ['A sua encomenda', 'Your order'],
     thanks: ['Obrigado', 'Thank you'],
     prototype: ['Isto é uma maqueta: não foi feita nenhuma encomenda nem cobrado nenhum valor.', 'This is a prototype: no order was placed and nothing was charged.'],
   };
@@ -147,13 +168,16 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   };
   let lang = store.get('ubolo-lang') === 'en' ? 'en' : 'pt';
-  let size = 1, hasFill = false, fill = FILLS[0][0], gift = false, configOpen = false;
-  let cart = [], mode = '', zone = '', point = '', day = 0, pay = 'mbway', errors = {};
+  let size = 0, box = 'cacau', hasFill = false, fill = FILLS[0][0], gift = false, configOpen = false;
+  let cart = [], stage = 'details', mode = '', zone = '', point = '', day = 0, pay = 'mbway', errors = {};
   // Contact and address: kept in memory only, never stored.
   const info = { name: '', phone: '', email: '', street: '', postcode: '', city: '', notes: '' };
   try {
     const saved = JSON.parse(store.get('ubolo-cart') || 'null');
-    if (saved && Array.isArray(saved.cart)) cart = saved.cart.filter(l => l && SIZES[l.s] && typeof l.p === 'number' && l.q > 0);
+    if (saved && Array.isArray(saved.cart)) {
+      cart = saved.cart.filter(l => l && SIZES[l.s] && typeof l.p === 'number' && l.q > 0)
+        .map(l => ({ ...l, b: BOXES.some(x => x.id === l.b) ? l.b : 'cacau' }));
+    }
   } catch (e) { /* ignore */ }
   const save = () => store.set('ubolo-cart', JSON.stringify({ cart }));
 
@@ -169,7 +193,9 @@
   const curFill = () => (hasFill ? fill : '');
   const price = () => SIZES[size].price + (hasFill ? FILL_PRICE : 0);
   const fillName = id => { const f = FILLS.find(x => x[0] === id); return f ? L(f[1]) : ''; };
-  const itemName = f => (f ? T('Ubolo com ', 'Ubolo with ') + fillName(f).toLowerCase() : 'Ubolo');
+  const boxOf = id => BOXES.find(b => b.id === id) || BOXES[0];
+  const boxName = id => T('Caixa ', 'Box: ') + boxOf(id).label;
+  const sizeName = s => `${L(SIZES[s].name)} · ${L(SIZES[s].slices)}`;
   const count = () => cart.reduce((a, l) => a + l.q, 0);
   const DATES = (() => {
     const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + LEAD_DAYS);
@@ -179,45 +205,82 @@
   })();
   const fmtDate = d => d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'pt-PT', { weekday: 'long', day: 'numeric', month: 'long' });
 
+  /* ---------- The chosen box: small swatches and a card in the corner of the cake photo ---------- */
+
+  function renderBoxPick() {
+    const b = boxOf(box);
+    $$('input[name="box"]').forEach(r => { r.checked = r.value === box; });
+    $$('.lid').forEach(l => l.setAttribute('aria-pressed', String(l.dataset.box === box)));
+    $$('.bx').forEach(l => {
+      const x = boxOf(l.dataset.box);
+      const art = l.querySelector('.bx-art');
+      if (art.dataset.src !== x.art) { art.dataset.src = x.art; art.style.backgroundImage = `url(${x.art}-480.webp)`; }
+    });
+    const card = $('#boxCard');
+    if (card.dataset.box === box) return;
+    const changed = !!card.dataset.box;
+    card.dataset.box = box;
+    $('#bcArt').style.backgroundImage = `url(${b.art}-480.webp)`;
+    $('#bcBand').style.backgroundImage = `url(${b.pattern})`;
+    if (changed && !reduce) { card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); }
+  }
+
+  // The four boxes, each a lid with its band and label.
+  function renderLids() {
+    $('#lids').innerHTML = BOXES.map(b => `<li><button type="button" class="lid" data-box="${b.id}" aria-pressed="${b.id === box}" style="--c:${b.color}">
+      <span class="lid-top"><img src="${b.art}-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+        <span class="lid-band" style="background-image:url(${b.pattern});background-size:100% auto"></span>
+        <span class="lid-label"><b>UBOLO</b><i>${T('Bolo de chocolate trufado', 'Truffle chocolate cake')}</i></span></span>
+      <span class="lid-name"><b>${esc(b.label)}</b><span>${b.id === box ? T('Escolhida', 'Chosen') : T('Escolher', 'Choose')}</span></span>
+      <span class="sr">${T('Escolher a caixa ', 'Choose the box ')}${esc(b.label)}</span>
+    </button></li>`).join('');
+  }
+
   /* ---------- Configurator ---------- */
 
   function renderFills() {
-    $('#fillChips').innerHTML = FILLS.map(([id, n]) =>
-      `<label class="chip" data-fill="${id}"><input type="radio" name="fill" value="${id}"${id === fill ? ' checked' : ''}><span>${L(n)}</span></label>`).join('');
+    $('#fillSel').innerHTML = `<option value="">${L(I18N.noFill)}</option>` +
+      FILLS.map(([id, n]) => `<option value="${id}">${L(n)}, +${eur(FILL_PRICE)}</option>`).join('');
     // One photo per filling, stacked; the active one fades in. Built once, alt texts follow the language.
-    const box = $('#fillPhotos');
-    if (!box.children.length) {
-      box.innerHTML = FILLS.map(([id]) =>
-        `<picture class="fp-img" data-fill="${id}"><source type="image/webp" srcset="img/recheio-${id}-480.webp 480w, img/recheio-${id}-800.webp 800w" sizes="(max-width: 700px) 92vw, 300px"><img src="img/recheio-${id}-800.jpg" width="800" height="534" loading="lazy" decoding="async" alt=""></picture>`).join('');
+    const ph = $('#fillPhotos');
+    if (!ph.children.length) {
+      ph.innerHTML = `<picture class="fp-img" data-fill=""><source type="image/webp" srcset="img/hero-bolo-600.webp 600w, img/hero-bolo-900.webp 900w, img/hero-bolo-1122.webp 1122w" sizes="(max-width: 760px) 92vw, 660px"><img src="img/hero-bolo-900.jpg" width="900" height="1125" decoding="async" alt=""></picture>` +
+        FILLS.map(([id]) =>
+        `<picture class="fp-img" data-fill="${id}"><source type="image/webp" srcset="img/recheio-${id}-480.webp 480w, img/recheio-${id}-800.webp?v=2 800w, img/recheio-${id}-1200.webp 1200w, img/recheio-${id}-1800.webp 1800w" sizes="(max-width: 760px) 104vw, 1000px"><img src="img/recheio-${id}-1200.jpg" width="1200" height="801" loading="lazy" decoding="async" alt=""></picture>`).join('');
     }
-    FILLS.forEach(([id, n]) => { box.querySelector(`[data-fill="${id}"] img`).alt = T('Ubolo com ', 'Ubolo with ') + L(n).toLowerCase(); });
-    showFill(fill);
+    ph.querySelector('[data-fill=""] img').alt = T('Ubolo sem recheio, polvilhado com cacau', 'Ubolo with no filling, dusted with cocoa');
+    FILLS.forEach(([id, n]) => { ph.querySelector(`[data-fill="${id}"] img`).alt = T('Ubolo com ', 'Ubolo with ') + L(n).toLowerCase(); });
+    $('#fillList').textContent = FILLS.map(f => L(f[1])).join(', ') + '.';
+    showFill();
   }
 
-  // Show a filling's photo: the chosen one, or the one under the pointer while deciding.
-  function showFill(id) {
-    const f = FILLS.find(x => x[0] === id) || FILLS[0];
-    $$('#fillPhotos .fp-img').forEach(p => p.classList.toggle('is-on', p.dataset.fill === f[0]));
-    $('#fpName').textContent = L(f[1]);
+  // The cake photo follows the filling; the caption says what is in the box.
+  function showFill() {
+    const id = hasFill ? fill : '';
+    $$('#fillPhotos .fp-img').forEach(p => p.classList.toggle('is-on', p.dataset.fill === id));
+    $('#stageCap').textContent = (hasFill ? T('Com ', 'With ') + fillName(fill).toLowerCase() : L(I18N.noFill)) + ' · ' + boxName(box);
   }
 
   function renderBuy() {
     $$('input[name="size"]').forEach(r => { r.checked = +r.value === size; });
     $$('[data-price]').forEach(el => { el.textContent = eur(SIZES[+el.dataset.price].price); });
-    $$('.product').forEach(p => p.classList.toggle('is-selected', configOpen && +p.dataset.product === size));
-    $$('[data-choose]').forEach(b => b.setAttribute('aria-expanded', String(configOpen && +b.dataset.choose === size)));
+    $('#orderGo').setAttribute('aria-expanded', String(configOpen));
     $('#giftGo').setAttribute('aria-expanded', String(configOpen && gift));
-    $('#cfgName').textContent = L(SIZES[size].name) + ' · ' + L(SIZES[size].slices);
-    $('#addFill').checked = hasFill;
-    $('#fills').hidden = !hasFill;
-    showFill(fill);
+    $('#cfgName').textContent = `${sizeName(size)}, ${boxName(box).toLowerCase()}, ${hasFill ? fillName(fill).toLowerCase() : L(I18N.noFill).toLowerCase()}`;
+    $('#fillSel').value = hasFill ? fill : '';
+    showFill();
     $('#gift').checked = gift;
     $('#dedWrap').hidden = !gift;
+    const rows = [[`Ubolo ${L(SIZES[size].name).toLowerCase()}`, eur(SIZES[size].price)], [boxName(box), T('incluída', 'included')]];
+    if (hasFill) rows.push([T('Recheio: ', 'Filling: ') + fillName(fill).toLowerCase(), eur(FILL_PRICE)]);
+    if (gift) rows.push([T('Cartão com dedicatória', 'Card with your message'), T('incluído', 'included')]);
+    $('#breakdown').innerHTML = rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
     $('#price').textContent = eur(price());
     $('#mprice').textContent = eur(price());
-    $('#mlab').textContent = L(SIZES[size].name) + ' · ' + L(SIZES[size].slices);
+    $('#mlab').textContent = `${sizeName(size)} · ${boxOf(box).label}${hasFill ? ' · ' + fillName(fill) : ''}`;
     const n = $('#ded').value.length;
     $('#dedCount').textContent = T(`${n} de 200 caracteres`, `${n} of 200 characters`);
+    renderBoxPick();
   }
 
   const config = $('#compra');
@@ -228,19 +291,18 @@
     config.setAttribute('aria-hidden', 'false');
     config.inert = false;
     renderBuy();
-    // Bring it into view only when it would otherwise open out of sight (the user asked for it).
+    // Bring the panel into view only when it would otherwise open out of sight.
     const reveal = () => {
-      const r = config.getBoundingClientRect();
       const target = opts.focus ? $(opts.focus) : null;
+      const r = config.getBoundingClientRect();
       const hh = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 64) + 16;
-      const toTop = r.top - hh;
       let dy = 0;
-      if (opts.scroll || r.bottom < 80) dy = toTop;
-      else if (r.bottom > innerHeight - 16) dy = Math.min(r.bottom - innerHeight + 24, toTop);
+      if (opts.scroll) dy = (opts.scrollTo ? $(opts.scrollTo).getBoundingClientRect().top : r.top) - hh;
+      else if (r.bottom > innerHeight - 16) dy = Math.min(r.bottom - innerHeight + 24, r.top - hh);
       if (Math.abs(dy) > 4) scrollTo({ top: scrollY + dy, behavior: reduce ? 'auto' : 'smooth' });
       if (target) target.focus({ preventScroll: true });
     };
-    if (wasOpen || reduce) reveal(); else setTimeout(reveal, 240);
+    if (wasOpen || reduce) reveal(); else setTimeout(reveal, 260);
   }
   function closeConfig() {
     configOpen = false;
@@ -248,15 +310,16 @@
     config.setAttribute('aria-hidden', 'true');
     config.inert = true;
     renderBuy();
-    const back = document.querySelector(`[data-choose="${size}"]`);
-    if (back) back.focus({ preventScroll: true });
+    $('#orderGo').focus({ preventScroll: true });
   }
 
   function addToCart() {
     const f = curFill(), m = gift ? $('#ded').value.trim() : '';
-    const same = cart.find(l => l.s === size && l.f === f && l.g === gift && l.m === m);
-    if (same) same.q++; else cart.push({ s: size, f, p: price(), q: 1, g: gift, m });
+    const same = cart.find(l => l.s === size && l.f === f && l.b === box && l.g === gift && l.m === m);
+    if (same) same.q++; else cart.push({ s: size, f, b: box, p: price(), q: 1, g: gift, m });
+    stage = 'details';
     save(); renderCart(); openCart(true);
+    announce(T('Adicionado ao carrinho.', 'Added to the cart.'));
   }
 
   /* ---------- Cart ---------- */
@@ -267,18 +330,26 @@
     const fee = z ? z.fee : 0;
     return { sub, fee, tot: sub + fee };
   }
+  const lineDetails = l => [sizeName(l.s), boxName(l.b), l.f ? T('Recheio: ', 'Filling: ') + fillName(l.f).toLowerCase() + ` (+${eur(FILL_PRICE)})` : T('Sem recheio', 'No filling'), l.g ? T('Para oferecer', 'Gift') : ''].filter(Boolean);
 
   function renderCart() {
     $('#count').textContent = count();
+    $('#cartTitle').textContent = stage === 'review' ? T('Rever a encomenda', 'Review your order') : T('A sua encomenda', 'Your order');
     if (!cart.length) {
-      $('#dbody').innerHTML = `<p class="empty">${T('Ainda não escolheu nenhum Ubolo.', 'You haven’t chosen a Ubolo yet.')}</p>`;
+      stage = 'details';
+      $('#cartTitle').textContent = T('A sua encomenda', 'Your order');
+      $('#dbody').innerHTML = `<p class="empty">${T('Ainda não escolheu nenhum Ubolo.', 'You haven’t chosen a Ubolo yet.')}</p><a class="btn btn-olive empty-go" href="#colecao" id="emptyGo">${T('Escolher a caixa e o tamanho', 'Choose the box and the size')}</a>`;
       $('#dfoot').innerHTML = '';
       return;
     }
     const t = totals();
+    if (stage === 'review') { renderReview(t); return; }
     $('#dbody').innerHTML =
-      cart.map((l, k) => `<div class="line"><div>${esc(itemName(l.f))}<small>${L(SIZES[l.s].name)}, ${L(SIZES[l.s].slices)} · ${eur(l.p)}${l.g ? ' · ' + T('para oferecer', 'gift') : ''}</small>${l.m ? `<small>«${esc(l.m)}»</small>` : ''}</div>
-        <div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="${T('Menos', 'Less')}">−</button><span>${l.q}</span><button type="button" data-q="${k}" data-d="1" aria-label="${T('Mais', 'More')}">+</button></div></div>`).join('');
+      cart.map((l, k) => `<div class="line"><img class="line-thumb" src="${boxOf(l.b).art}-480.webp" alt="" width="56" height="56">
+        <div><p class="line-name">Ubolo ${L(SIZES[l.s].name).toLowerCase()}</p>${lineDetails(l).map(d => `<small>${esc(d)}</small>`).join('')}${l.m ? `<small>«${esc(l.m)}»</small>` : ''}</div>
+        <div class="line-side"><span class="line-amount">${eur(l.p * l.q)}</span>
+          <div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="${T('Menos um', 'One less')}">−</button><span aria-live="polite">${l.q}</span><button type="button" data-q="${k}" data-d="1" aria-label="${T('Mais um', 'One more')}">+</button></div>
+          <button type="button" class="link remove" data-remove="${k}">${T('Retirar', 'Remove')}</button></div></div>`).join('');
     renderCheckout(t);
   }
 
@@ -291,7 +362,8 @@
     const payOpts = [['mbway', 'MB WAY'], ['mb', T('Referência Multibanco', 'Multibanco reference')], ['card', T('Cartão ou Apple Pay', 'Card or Apple Pay')]];
     let where = '';
     if (mode === 'home') {
-      where = `<div class="field"><label for="zone">${T('Zona', 'Area')}</label><select id="zone"${err('zone')}><option value="">${T('Escolher…', 'Choose…')}</option>${ZONES.map(z => `<option value="${z.id}"${z.id === zone ? ' selected' : ''}>${L(z.n)}, ${z.fee ? eur(z.fee) : T('grátis', 'free')}</option>`).join('')}</select>${msg('zone')}</div>
+      where = `<div class="field"><label for="zone">${T('Zona de entrega', 'Delivery area')}</label><select id="zone"${err('zone')}><option value="">${T('Escolher…', 'Choose…')}</option>${ZONES.map(z => `<option value="${z.id}"${z.id === zone ? ' selected' : ''}>${L(z.n)}, ${z.fee ? eur(z.fee) : T('grátis', 'free')}</option>`).join('')}</select>${msg('zone')}</div>
+        <p class="drawer-note">${T('Entregamos nós, a equipa Ubolo. Fora destas zonas, fale connosco pelo Instagram.', 'We, the Ubolo team, deliver it ourselves. Outside these areas, message us on Instagram.')}</p>
         ${input('street', T('Morada', 'Address'), 'type="text" autocomplete="street-address" placeholder="' + T('Rua, número, andar', 'Street, number, floor') + '"')}
         <div class="field-row">
           ${input('postcode', T('Código postal', 'Postcode'), 'type="text" inputmode="numeric" autocomplete="postal-code" placeholder="0000-000" maxlength="8"')}
@@ -307,8 +379,8 @@
         <h3 id="stepWhere">${T('Como quer receber?', 'How would you like to receive it?')}</h3>
         <fieldset class="field"${err('mode')}><legend class="sr">${T('Entrega ou recolha', 'Delivery or pick-up')}</legend>
           <div class="choice">
-            <label class="opt"><input type="radio" name="mode" value="home"${mode === 'home' ? ' checked' : ''}><span>${T('Entrega em casa', 'Home delivery')}<small>${T('Na morada que indicar', 'At the address you give')}</small></span></label>
-            <label class="opt"><input type="radio" name="mode" value="pickup"${mode === 'pickup' ? ' checked' : ''}><span>${T('Recolha', 'Pick-up')}<small>${T('Grátis', 'Free')}</small></span></label>
+            <label class="opt"><input type="radio" name="mode" value="home"${mode === 'home' ? ' checked' : ''}><span>${T('Entrega', 'Delivery')}<small>${T('Em casa. Grátis ou 10 € em Lisboa', 'To your door. Free, or €10 in Lisbon')}</small></span></label>
+            <label class="opt"><input type="radio" name="mode" value="pickup"${mode === 'pickup' ? ' checked' : ''}><span>${T('Recolha', 'Pick-up')}<small>${T('Casino Estoril ou Pinhal Novo. Grátis', 'Casino Estoril or Pinhal Novo. Free')}</small></span></label>
           </div>${msg('mode')}
         </fieldset>
         ${where}
@@ -328,10 +400,42 @@
     const missing = Object.keys(errors).length;
     $('#dfoot').innerHTML =
       `<div class="tot"><span>Subtotal</span><span>${eur(t.sub)}</span></div>
-       <div class="tot"><span>${mode === 'pickup' ? T('Recolha', 'Pick-up') : T('Entrega', 'Delivery')}</span><span>${feeText}</span></div>
-       <div class="tot big"><span>Total</span><span>${eur(t.tot)}</span></div>
-       <button type="button" class="btn btn-block" id="checkout">${T('Pagar', 'Pay')} · ${eur(t.tot)}</button>
+       <div class="tot"><span>${mode === 'pickup' ? T('Recolha', 'Pick-up') : T('Entrega', 'Delivery')}</span><span id="feeVal">${feeText}</span></div>
+       <div class="tot big"><span>Total</span><span id="totVal">${eur(t.tot)}</span></div>
+       <button type="button" class="btn btn-olive btn-block" id="toReview">${T('Rever a encomenda', 'Review the order')}</button>
        ${missing ? `<p class="error" role="alert">${T('Falta completar alguns dados. Reveja os campos assinalados.', 'Some details are missing. Please check the highlighted fields.')}</p>` : ''}`;
+  }
+
+  // Last step before paying: every item, how it arrives, the details and each amount.
+  function renderReview(t) {
+    const row = (a, b) => `<div class="review-row"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
+    const pc = info.postcode.trim().replace(/^(\d{4})(\d{3})$/, '$1-$2');
+    const z = ZONES.find(x => x.id === zone);
+    const p = PICKUPS.find(x => x.id === point);
+    const payName = { mbway: 'MB WAY', mb: T('Referência Multibanco', 'Multibanco reference'), card: T('Cartão ou Apple Pay', 'Card or Apple Pay') }[pay];
+    const edit = `<button type="button" class="link" data-back>${T('Alterar', 'Change')}</button>`;
+    $('#dbody').innerHTML = `<div class="review">
+      <section class="review-block"><h3>${T('Bolos', 'Cakes')}</h3>
+        ${cart.map(l => `${row(`${l.q} × Ubolo ${L(SIZES[l.s].name).toLowerCase()}, ${L(SIZES[l.s].slices)}`, eur(SIZES[l.s].price * l.q))}
+          ${row(boxName(l.b), T('incluída', 'included'))}
+          ${l.f ? row(T('Recheio: ', 'Filling: ') + fillName(l.f).toLowerCase(), eur(FILL_PRICE * l.q)) : ''}
+          ${l.g ? row(T('Cartão com dedicatória', 'Card with your message'), T('incluído', 'included')) : ''}`).join('')}
+      </section>
+      <section class="review-block"><h3>${mode === 'home' ? T('Entrega', 'Delivery') : T('Recolha', 'Pick-up')} ${edit}</h3>
+        ${mode === 'home'
+          ? row(T('Zona', 'Area'), `${L(z.n)}, ${z.fee ? eur(z.fee) : T('grátis', 'free')}`) + row(T('Morada', 'Address'), `${info.street.trim()}, ${pc} ${info.city.trim()}`) + (info.notes.trim() ? row(T('Indicações', 'Notes'), info.notes.trim()) : '')
+          : row(T('Local', 'Place'), L(p.n)) + row(T('Custo', 'Cost'), T('grátis', 'free'))}
+        ${row(mode === 'home' ? T('Dia de entrega', 'Delivery day') : T('Dia de recolha', 'Pick-up day'), fmtDate(DATES[day]))}
+      </section>
+      <section class="review-block"><h3>${T('Contacto e pagamento', 'Contact and payment')} ${edit}</h3>
+        ${row(T('Nome', 'Name'), info.name.trim())}${row(T('Telemóvel', 'Mobile'), info.phone.trim())}${row('Email', info.email.trim())}${row(T('Pagamento', 'Payment'), payName)}
+      </section></div>`;
+    $('#dfoot').innerHTML =
+      `<div class="tot"><span>Subtotal</span><span>${eur(t.sub)}</span></div>
+       <div class="tot"><span>${mode === 'pickup' ? T('Recolha', 'Pick-up') : T('Entrega', 'Delivery')}</span><span>${t.fee ? eur(t.fee) : T('Grátis', 'Free')}</span></div>
+       <div class="tot big"><span>Total</span><span id="totVal">${eur(t.tot)}</span></div>
+       <div class="foot-actions"><button type="button" class="btn btn-olive btn-block" id="checkout">${T('Confirmar e pagar', 'Confirm and pay')} · ${eur(t.tot)}</button>
+       <button type="button" class="link" data-back>${T('Voltar aos dados', 'Back to the details')}</button></div>`;
   }
 
   // Check what the order needs. Returns the errors, keyed by field.
@@ -361,15 +465,24 @@
     else if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
-  function checkout() {
+  function toReview() {
     errors = validate();
     const first = Object.keys(errors)[0];
+    renderCart();
     if (first) {
-      renderCart();
       const target = { mode: 'input[name="mode"]', zone: '#zone', point: 'input[name="point"]' }[first] || `#f-${first}`;
       const el = $(target); if (el) el.focus();
       return;
     }
+    stage = 'review';
+    renderCart();
+    $('#dbody').scrollTop = 0;
+    $('#cartTitle').setAttribute('tabindex', '-1');
+    $('#cartTitle').focus();
+  }
+
+  function checkout() {
+    // Simulated payment: nothing is sent or charged.
     const t = totals();
     const msg = { mbway: T('Enviámos um pedido MB WAY', 'We sent an MB WAY request'), mb: T('Gerámos a referência Multibanco', 'We generated the Multibanco reference'), card: T('Pagamento com cartão', 'Card payment') }[pay];
     const when = fmtDate(DATES[day]);
@@ -381,6 +494,12 @@
     $('#dlg-done').showModal();
   }
 
+  // Polite announcements for screen readers (added to cart, box changed).
+  const live = document.createElement('p');
+  live.className = 'sr'; live.setAttribute('aria-live', 'polite');
+  document.body.appendChild(live);
+  const announce = s => { live.textContent = ''; setTimeout(() => { live.textContent = s; }, 30); };
+
   /* ---------- Language ---------- */
 
   function applyLang() {
@@ -391,17 +510,17 @@
     $$('[data-fee]').forEach(el => { el.textContent = eur(+el.dataset.fee); });
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     if (prepFrame.classList.contains('playing')) prepPlay.textContent = L(I18N.stopPrep);
-    renderFills(); renderBuy(); renderCart(); renderReviews();
+    renderFills(); renderLids(); renderBuy(); renderCart(); renderReviews();
   }
 
   function renderReviews() {
     const sec = $('#opinioes');
     sec.hidden = !REVIEWS.length;
     $('#reviewsList').innerHTML = REVIEWS.map(r =>
-      `<li><blockquote><p>${L(['«', '\u201C'])}${esc(L(r.text))}${L(['»', '\u201D'])}</p></blockquote><p class="who">${esc(r.name)}${r.place ? ', ' + esc(r.place) : ''}</p></li>`).join('');
+      `<li><blockquote><p>${L(['«', '“'])}${esc(L(r.text))}${L(['»', '”'])}</p></blockquote><p class="who">${esc(r.name)}${r.place ? ', ' + esc(r.place) : ''}</p></li>`).join('');
   }
 
-  /* ---------- Teresa: the clip plays inside its own vertical frame ---------- */
+  /* ---------- Teresa: the clip plays inside its own frame ---------- */
 
   const prepFrame = $('#teresaMedia'), prepVideo = $('#prepVideo'), prepPlay = $('#prepPlay');
   function stopPrep(focus) {
@@ -432,7 +551,7 @@
     prepFrame.appendChild(el);
   });
 
-  /* ---------- FAQ deep link (ingredients from the configurator) ---------- */
+  /* ---------- FAQ deep link ---------- */
 
   $$('[data-faq-open]').forEach(a => a.addEventListener('click', e => {
     const d = document.getElementById(a.dataset.faqOpen);
@@ -446,6 +565,13 @@
   if (location.hash.startsWith('#faq-')) { const d = document.getElementById(location.hash.slice(1)); if (d) d.open = true; }
 
   /* ---------- Events ---------- */
+
+  function setBox(id) {
+    if (!BOXES.some(b => b.id === id) || id === box) return;
+    box = id;
+    renderLids();
+    renderBuy();
+  }
 
   $('#buyForm').addEventListener('submit', e => { e.preventDefault(); addToCart(); });
   $('#ded').addEventListener('input', renderBuy);
@@ -465,8 +591,8 @@
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.name === 'size') { size = +t.value; renderBuy(); }
-    else if (t.name === 'fill') { fill = t.value; renderBuy(); }
-    else if (t.id === 'addFill') { hasFill = t.checked; renderBuy(); }
+    else if (t.name === 'box') { setBox(t.value); announce(T(`Caixa ${boxOf(box).label}.`, `${boxOf(box).label} box.`)); }
+    else if (t.id === 'fillSel') { hasFill = !!t.value; if (t.value) fill = t.value; renderBuy(); }
     else if (t.id === 'gift') { gift = t.checked; renderBuy(); if (gift) $('#ded').focus(); }
     else if (t.name === 'mode') { mode = t.value; delete errors.mode; renderCart(); $(`input[name="mode"][value="${mode}"]`).focus(); }
     else if (t.id === 'zone') { zone = t.value; if (zone) delete errors.zone; renderCart(); $('#zone').focus(); }
@@ -476,19 +602,21 @@
   });
 
   document.addEventListener('click', e => {
+    const a = e.target.closest('a#emptyGo');
+    if (a) { openCart(false); return; }
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.lang) { lang = b.dataset.lang; store.set('ubolo-lang', lang); applyLang(); }
-    else if (b.dataset.choose !== undefined) {
-      // Changing size keeps the filling and the gift choice.
-      size = +b.dataset.choose;
-      openConfig({});
+    else if (b.classList.contains('lid')) {
+      setBox(b.dataset.box);
+      const tab = $(`input[name="box"][value="${box}"]`);
+      $('#colecao').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      tab.focus({ preventScroll: true });
+      announce(T(`Caixa ${boxOf(box).label} escolhida.`, `${boxOf(box).label} box chosen.`));
     }
-    else if (b.id === 'giftGo') {
-      gift = true;
-      openConfig({ scroll: true, focus: '#ded' });
-    }
-    else if (b.id === 'mgo') openConfig({ scroll: true });
+    else if (b.id === 'orderGo') { if (configOpen) closeConfig(); else openConfig({}); }
+    else if (b.id === 'giftGo') { gift = true; openConfig({ scroll: true, scrollTo: '#colecao', focus: '#ded' }); }
+    else if (b.id === 'mgo') openConfig({ scroll: true, scrollTo: '#colecao' });
     else if (b.id === 'closeConfig') closeConfig();
     else if (b.dataset.q !== undefined) {
       const k = +b.dataset.q; cart[k].q += +b.dataset.d;
@@ -497,10 +625,26 @@
       const again = $(`[data-q="${k}"][data-d="${b.dataset.d}"]`);
       (again || $('#closeCart')).focus();
     }
+    else if (b.dataset.remove !== undefined) {
+      cart.splice(+b.dataset.remove, 1);
+      save(); renderCart();
+      announce(T('Retirado do carrinho.', 'Removed from the cart.'));
+      ($('.remove') || $('#closeCart')).focus();
+    }
     else if (b.id === 'openCart') openCart(true);
     else if (b.id === 'closeCart') openCart(false);
+    else if (b.id === 'toReview') toReview();
+    else if (b.dataset.back !== undefined) { stage = 'details'; renderCart(); const f = $('input[name="mode"]:checked') || $('input[name="mode"]'); if (f) f.focus(); }
     else if (b.id === 'checkout') checkout();
-    else if (b.id === 'doneOk') { $('#dlg-done').close(); cart = []; errors = {}; save(); renderCart(); openCart(false); }
+    else if (b.id === 'doneOk') { $('#dlg-done').close(); cart = []; errors = {}; stage = 'details'; save(); renderCart(); openCart(false); }
+  });
+
+  // Hero «Encomendar»: go to the configurator and put the focus on the size, the first choice.
+  $('#heroGo').addEventListener('click', e => {
+    e.preventDefault();
+    $('#colecao').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    $(`input[name="size"][value="${size}"]`).focus({ preventScroll: true });
+    history.replaceState(null, '', '#colecao');
   });
 
   $('#scrim').addEventListener('click', () => openCart(false));
@@ -513,13 +657,11 @@
   /* ---------- Header, mobile bar ---------- */
 
   const header = $('#hd');
-  const syncHeader = () => document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px');
+  const syncHeader = () => document.documentElement.style.setProperty('--hh', header.querySelector('.hd-in').offsetHeight + 'px');
   syncHeader();
   window.addEventListener('resize', syncHeader);
-  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 24), { passive: true });
-  header.addEventListener('transitionend', syncHeader);
 
-  // Mobile bar: only once the shop (cakes and configurator) has scrolled out of view above.
+  // Mobile bar: only once the configurator has scrolled out of view above.
   if ('IntersectionObserver' in window) {
     const bar = $('#mbar'), mgo = $('#mgo');
     new IntersectionObserver(([en]) => {
@@ -527,72 +669,40 @@
       bar.classList.toggle('on', on);
       bar.setAttribute('aria-hidden', String(!on));
       mgo.tabIndex = on ? 0 : -1;
-    }).observe($('#loja'));
+    }).observe($('#colecao'));
   }
 
-  /* ---------- Filling preview while deciding (pointer or keyboard focus) ---------- */
-
-  const chipsBox = $('#fillChips');
-  chipsBox.addEventListener('pointerover', e => { const c = e.target.closest('.chip'); if (c) showFill(c.dataset.fill); });
-  chipsBox.addEventListener('pointerleave', () => showFill(fill));
-  chipsBox.addEventListener('focusin', e => { const c = e.target.closest('.chip'); if (c) showFill(c.dataset.fill); });
-  chipsBox.addEventListener('focusout', () => showFill(fill));
-
-  /* ---------- Photos that act like their buttons ---------- */
-
-  $$('[data-pick]').forEach(pic => pic.addEventListener('click', () => { size = +pic.dataset.pick; openConfig({}); }));
   const giftPic = $('[data-gift-pic]');
   if (giftPic) giftPic.addEventListener('click', () => $('#giftGo').click());
 
-  /* ---------- Motion: reveals, parallax, cursor. Off with reduced motion. ---------- */
+  /* ---------- Motion: reveals and cursor. Off with reduced motion. ---------- */
 
   if (!reduce && 'IntersectionObserver' in window) {
     const root = document.documentElement;
-    const groups = [
-      ['.dip-cut picture, .dip-gift picture, .kitchen-media, .more-item picture', 'rv-img'],
-      ['.dip-cut figcaption, .dip-gift-text > *, .kitchen-quote, .kitchen-text > *, .section-title, .more-item h3, .more-item p, .more-item .text-link, .delivery-text p, .fees tr, .insta-head .text-link, .insta-strip li, .faq details', 'rv'],
-    ];
+    // Where the browser drives image reveals from the scroll (CSS view timelines), the images are left to it.
+    const scrollDriven = window.CSS && CSS.supports('animation-timeline: view()');
+    const sel = '.title, .more-title, .boxes-head > *, .cake-text > *, .kitchen-quote, .kitchen-text > *, .reviews-list li, .gift-text > *, .more > *, .delivery-text > *, .fees, .insta-head, .faq details'
+      + ', .kitchen-media' + (scrollDriven ? '' : ', .lids li, .cake-photo, .gift-photo, .insta-strip li');
     const targets = [];
-    groups.forEach(([sel, cls]) => $$(sel).forEach(el => {
+    $$(sel).forEach(el => {
       // Never hide what is already on screen when the page loads.
       if (el.getBoundingClientRect().top < innerHeight) return;
-      el.classList.add(cls); targets.push(el);
-    }));
-    // Stagger siblings that enter together.
+      el.classList.add('rv'); targets.push(el);
+    });
     const seen = new Map();
     targets.forEach(el => {
       const k = el.parentElement, i = seen.get(k) || 0;
       seen.set(k, i + 1);
-      el.style.setProperty('--d', Math.min(i * 0.09, 0.45) + 's');
+      el.style.setProperty('--d', Math.min(i * 0.08, 0.4) + 's');
     });
     root.classList.add('rv-on');
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (!en.isIntersecting) return;
       en.target.classList.add('in'); io.unobserve(en.target);
-    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
     targets.forEach(el => io.observe(el));
 
-    // Slow parallax inside the photo frames (the image is scaled 1.12 so its edges never show).
-    const px = $$('.dip-cut picture, .dip-gift picture, .more-item picture');
-    px.forEach(el => el.classList.add('px'));
-    let ticking = false;
-    const parallax = () => {
-      ticking = false;
-      px.forEach(el => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > innerHeight + 100) return;
-        const prog = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
-        el.querySelector('img').style.translate = `0 ${(-prog * r.height * 0.06).toFixed(1)}px`;
-      });
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    parallax();
-
-    // Cursor: fine pointers only.
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      root.classList.add('cursor-fine');
       const cur = document.createElement('div');
       cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true');
       cur.innerHTML = '<span></span>';
@@ -617,24 +727,45 @@
           cur.classList.add('label'); cur.classList.remove('link');
         } else {
           cur.classList.remove('label');
-          cur.classList.toggle('link', !!e.target.closest('a, button, summary, label, select, .opt, .chip'));
+          cur.classList.toggle('link', !!e.target.closest('a, button, summary, label, select, .opt'));
         }
       }, { passive: true });
-      document.addEventListener('pointerleave', () => cur.classList.remove('on'));
       document.documentElement.addEventListener('mouseleave', () => cur.classList.remove('on'));
 
-      // The cake follows the pointer a little inside its frame.
-      $$('.product-photo').forEach(pic => {
-        const img = pic.querySelector('img');
-        pic.addEventListener('pointermove', e => {
-          const r = pic.getBoundingClientRect();
-          const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
-          img.style.translate = `${(dx * 10).toFixed(1)}px ${(dy * 6).toFixed(1)}px`;
-        });
-        pic.addEventListener('pointerleave', () => { img.style.translate = ''; });
-      });
+      // Hero layers drift apart a little with the pointer.
+      const hero = $('.hero');
+      if (hero) hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+        hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+      }, { passive: true });
+      if (hero) hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
+
+      // Box lids lean towards the pointer.
+      document.addEventListener('pointermove', e => {
+        const top = e.target.closest && e.target.closest('.lid-top');
+        if (!top) return;
+        const r = top.getBoundingClientRect();
+        top.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + 'deg');
+        top.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2) + 'deg');
+      }, { passive: true });
+      document.addEventListener('pointerout', e => {
+        const top = e.target.closest && e.target.closest('.lid-top');
+        if (top && !top.contains(e.relatedTarget)) { top.style.removeProperty('--rx'); top.style.removeProperty('--ry'); }
+      }, { passive: true });
     }
   }
 
   applyLang();
+  renderBoxPick();
+
+  // The collection file is the source for each box's art and band; the copy above covers a failed read.
+  if (window.fetch) {
+    fetch('data/coleccion.json').then(r => (r.ok ? r.json() : null)).then(list => {
+      if (!Array.isArray(list) || !list.length) return;
+      BOXES = list.map(x => ({ ...x, artWidth: x.artWidth || 625, edge: x.edge || x.pattern }));
+      if (!BOXES.some(b => b.id === box)) box = BOXES[0].id;
+      renderBoxPick(); renderLids(); renderBuy(); renderCart();
+    }).catch(() => { /* keep the built-in copy */ });
+  }
 })();
