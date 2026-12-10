@@ -170,7 +170,6 @@
     footReceive: ['Entrega e recolha', 'Delivery and pick-up'],
     footZones: ['Entrega: Cascais, Oeiras e Setúbal grátis; Lisboa 10 €', 'Delivery: free in Cascais, Oeiras and Setúbal; Lisbon €10'],
     footContact: ['Contacto', 'Contact'],
-    complaints: ['Livro de Reclamações', 'Complaints Book'],
     footFaq: ['Perguntas frequentes', 'FAQ'],
     photo: ['Fotografia: Mário Cerdeira', 'Photography: Mário Cerdeira'],
     thanks: ['Falta enviar a mensagem', 'Now send the message'],
