@@ -550,6 +550,8 @@ fieldset[aria-invalid="true"] .opt > span { border-color: var(--error); }
 .sheet-dlg::backdrop { background: rgb(58 20 26 / .45); }
 .sheet-dlg h2 { font-family: var(--serif); font-stretch: 62.5%; font-size: 44px; line-height: 1; margin-bottom: 14px; }
 .sheet-dlg p { margin-bottom: 14px; }
+.done-again { display: block; width: fit-content; margin: 14px auto 0; font-size: 16px; }
+.btn-wa { gap: 8px; }
 .muted { color: var(--muted); font-size: 14px; }
 
 /* ---------- Tablet and mobile ---------- */

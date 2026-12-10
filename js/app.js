@@ -137,8 +137,8 @@
     zoneCO: ['Cascais e Oeiras', 'Cascais and Oeiras'],
     zoneLX: ['Lisboa', 'Lisbon'],
     freeCap: ['Grátis', 'Free'],
-    payLabel: ['Pagamento', 'Payment'],
-    payMethods: ['MB WAY, referência Multibanco, cartão, Apple Pay ou Google Pay', 'Card, Apple Pay, Google Pay, MB WAY or a Multibanco reference'],
+    payLabel: ['Encomenda e pagamento', 'Order and payment'],
+    payMethods: ['pelo WhatsApp. Escolhe tudo aqui e a encomenda segue já escrita numa mensagem.', 'on WhatsApp. Choose everything here and the order goes as a ready-written message.'],
     followUs: ['Siga-nos no Instagram', 'Follow us on Instagram'],
     instaStrip: ['Publicações do Ubolo no Instagram', 'Ubolo posts on Instagram'],
     igFlavours: ['Cinco Ubolos com coberturas diferentes: frutos vermelhos, pistácio, avelã e raspas de chocolate', 'Five Ubolos with different toppings: red berries, pistachio, hazelnut and chocolate shavings'],
@@ -151,8 +151,8 @@
     aLead: ['Com 48 h de antecedência. Cada Ubolo é feito à mão por encomenda.', '48 hours ahead. Every Ubolo is made by hand to order.'],
     qKeep: ['Como devo conservar o bolo?', 'How should I store the cake?'],
     aKeep: ['Conserva-se uma semana fora do frigorífico e duas semanas dentro. Também pode ser congelado.', 'It keeps for a week out of the fridge and two weeks in it. You can also freeze it.'],
-    qPay: ['Como posso pagar?', 'How can I pay?'],
-    aPay: ['Com MB WAY, referência Multibanco, cartão, Apple Pay ou Google Pay.', 'By card, Apple Pay or Google Pay, or with MB WAY or a Multibanco reference. You don’t need a Portuguese bank account.'],
+    qPay: ['Como encomendo e pago?', 'How do I order and pay?'],
+    aPay: ['Escolha o bolo e a forma de receber aqui na página e envie a encomenda pelo WhatsApp. Respondemos a confirmar a disponibilidade e combinamos consigo o pagamento.', 'Choose the cake and how to receive it here on the page, then send the order on WhatsApp. We reply to confirm availability and arrange the payment with you.'],
     qDelivery: ['Entregam em casa? Posso recolher?', 'Do you deliver to my door? Can I collect?'],
     aDelivery: ['Sim. Entregamos na morada que indicar no carrinho: grátis em Cascais, Oeiras e Setúbal, e 10 € em Lisboa. Também pode recolher sem custo no Casino Estoril ou em Pinhal Novo (local a confirmar). Escolha a opção e o dia ao encomendar.', 'Yes. We deliver to the address you give in the cart: free in Cascais, Oeiras and Setúbal, and €10 in Lisbon. You can also collect free of charge at Casino Estoril or in Pinhal Novo (exact spot to be confirmed). Choose the option and the day when you order.'],
     qBoxes: ['As caixas mudam o sabor?', 'Do the boxes change the flavour?'],
@@ -173,8 +173,10 @@
     complaints: ['Livro de Reclamações', 'Complaints Book'],
     footFaq: ['Perguntas frequentes', 'FAQ'],
     photo: ['Fotografia: Mário Cerdeira', 'Photography: Mário Cerdeira'],
-    thanks: ['Obrigado', 'Thank you'],
-    prototype: ['Isto é uma maqueta: não foi feita nenhuma encomenda nem cobrado nenhum valor.', 'This is a prototype: no order was placed and nothing was charged.'],
+    thanks: ['Falta enviar a mensagem', 'Now send the message'],
+    prototype: ['A encomenda só fica feita depois de a confirmarmos pelo WhatsApp.', 'The order is only placed once we confirm it on WhatsApp.'],
+    doneSent: ['Já enviei', 'I have sent it'],
+    doneAgain: ['Abrir o WhatsApp outra vez', 'Open WhatsApp again'],
   };
 
   /* ---------- State ---------- */
@@ -185,11 +187,9 @@
   };
   let lang = store.get('ubolo-lang') === 'en' ? 'en' : 'pt';
   let size = 0, box = 'cacau', hasFill = false, fill = FILLS[0][0], gift = false, configOpen = false;
-  let cart = [], stage = 'details', mode = '', zone = '', point = '', day = 0, pay = '', errors = {};
-  // Until the customer picks one: card first in English (no Portuguese bank needed), MB WAY in Portuguese.
-  const payNow = () => pay || (lang === 'en' ? 'card' : 'mbway');
+  let cart = [], stage = 'details', mode = '', zone = '', point = '', day = 0, errors = {};
   // Contact and address: kept in memory only, never stored.
-  const info = { name: '', phone: '', email: '', street: '', postcode: '', city: '', notes: '' };
+  const info = { name: '', street: '', postcode: '', city: '', notes: '' };
   try {
     const saved = JSON.parse(store.get('ubolo-cart') || 'null');
     if (saved && Array.isArray(saved.cart)) {
@@ -261,7 +261,7 @@
     // One photo per filling, stacked; the active one fades in. Built once, alt texts follow the language.
     const ph = $('#fillPhotos');
     if (!ph.children.length) {
-      ph.innerHTML = `<picture class="fp-img" data-fill=""><source type="image/webp" srcset="img/bolo-principal-600.webp 600w, img/bolo-principal-900.webp 900w, img/bolo-principal-1122.webp 1122w" sizes="(max-width: 760px) 92vw, 660px"><img src="img/bolo-principal-900.jpg" width="900" height="1125" decoding="async" alt=""></picture>` +
+      ph.innerHTML = `<picture class="fp-img" data-fill=""><source type="image/webp" srcset="img/bolo-trufado-600.webp 600w, img/bolo-trufado-900.webp 900w, img/bolo-trufado-1122.webp 1122w" sizes="(max-width: 760px) 92vw, 660px"><img src="img/bolo-trufado-900.jpg" width="900" height="1125" decoding="async" alt=""></picture>` +
         FILLS.map(([id]) =>
         `<picture class="fp-img" data-fill="${id}"><source type="image/webp" srcset="img/recheio-${id}-480.webp 480w, img/recheio-${id}-800.webp?v=2 800w, img/recheio-${id}-1200.webp 1200w, img/recheio-${id}-1800.webp 1800w" sizes="(max-width: 760px) 104vw, 1000px"><img src="img/recheio-${id}-1200.jpg" width="1200" height="801" loading="lazy" decoding="async" alt=""></picture>`).join('');
     }
@@ -370,14 +370,13 @@
     renderCheckout(t);
   }
 
-  // Delivery to the door (with the full address) or pick-up, then the day, the contact and the payment.
+  // Delivery to the door (with the full address) or pick-up, then the day and the name. The order is sent on WhatsApp,
+  // which brings the phone number with it; payment is arranged there.
   function renderCheckout(t) {
     const err = k => errors[k] ? ` aria-invalid="true" aria-describedby="e-${k}"` : '';
     const msg = k => errors[k] ? `<p class="error" id="e-${k}">${errors[k]}</p>` : '';
     const input = (k, label, attrs) =>
       `<div class="field"><label for="f-${k}">${label}</label><input id="f-${k}" data-info="${k}" value="${esc(info[k])}" ${attrs}${err(k)}>${msg(k)}</div>`;
-    const payOpts = [['mbway', 'MB WAY'], ['mb', T('Referência Multibanco', 'Multibanco reference')], ['card', T('Cartão, Apple Pay ou Google Pay', 'Card, Apple Pay or Google Pay')]];
-    if (lang === 'en') payOpts.unshift(payOpts.pop());
     let where = '';
     if (mode === 'home') {
       where = `<div class="field"><label for="zone">${T('Zona de entrega', 'Delivery area')}</label><select id="zone"${err('zone')}><option value="">${T('Escolher…', 'Choose…')}</option>${ZONES.map(z => `<option value="${z.id}"${z.id === zone ? ' selected' : ''}>${L(z.n)}, ${z.fee ? eur(z.fee) : T('grátis', 'free')}</option>`).join('')}</select>${msg('zone')}</div>
@@ -407,12 +406,7 @@
       <section class="drawer-step" aria-labelledby="stepContact">
         <h3 id="stepContact">${T('Os seus dados', 'Your details')}</h3>
         ${input('name', T('Nome', 'Name'), 'type="text" autocomplete="name"')}
-        ${input('phone', T('Telemóvel', 'Mobile phone'), 'type="tel" autocomplete="tel" inputmode="tel" placeholder="912 345 678"')}
-        ${input('email', 'Email', 'type="email" autocomplete="email"')}
-      </section>
-      <section class="drawer-step" aria-labelledby="stepPay">
-        <h3 id="stepPay">${T('Pagamento', 'Payment')}</h3>
-        <fieldset class="field"><legend class="sr">${T('Pagamento', 'Payment')}</legend>${payOpts.map(o => `<label class="check"><input type="radio" name="pay" value="${o[0]}"${payNow() === o[0] ? ' checked' : ''}>${o[1]}</label>`).join('')}</fieldset>
+        <p class="drawer-note">${T('A encomenda segue pelo WhatsApp: confirmamos a disponibilidade e combinamos o pagamento por lá.', 'The order goes on WhatsApp: we confirm availability and arrange the payment there.')}</p>
       </section>`);
     const feeText = mode === 'pickup' ? T('Grátis', 'Free') : (mode === 'home' && zone ? (t.fee ? eur(t.fee) : T('Grátis', 'Free')) : T('Por escolher', 'Not chosen yet'));
     const missing = Object.keys(errors).length;
@@ -424,13 +418,12 @@
        ${missing ? `<p class="error" role="alert">${T('Falta completar alguns dados. Reveja os campos assinalados.', 'Some details are missing. Please check the highlighted fields.')}</p>` : ''}`;
   }
 
-  // Last step before paying: every item, how it arrives, the details and each amount.
+  // Last step before sending: every item, how it arrives, the details and each amount.
   function renderReview(t) {
     const row = (a, b) => `<div class="review-row"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
     const pc = info.postcode.trim().replace(/^(\d{4})(\d{3})$/, '$1-$2');
     const z = ZONES.find(x => x.id === zone);
     const p = PICKUPS.find(x => x.id === point);
-    const payName = { mbway: 'MB WAY', mb: T('Referência Multibanco', 'Multibanco reference'), card: T('Cartão, Apple Pay ou Google Pay', 'Card, Apple Pay or Google Pay') }[payNow()];
     const edit = `<button type="button" class="link" data-back>${T('Alterar', 'Change')}</button>`;
     $('#dbody').innerHTML = `<div class="review">
       <section class="review-block"><h3>${T('Bolos', 'Cakes')}</h3>
@@ -445,14 +438,15 @@
           : row(T('Local', 'Place'), L(p.n)) + row(T('Custo', 'Cost'), T('grátis', 'free'))}
         ${row(mode === 'home' ? T('Dia de entrega', 'Delivery day') : T('Dia de recolha', 'Pick-up day'), fmtDate(DATES[day]))}
       </section>
-      <section class="review-block"><h3>${T('Contacto e pagamento', 'Contact and payment')} ${edit}</h3>
-        ${row(T('Nome', 'Name'), info.name.trim())}${row(T('Telemóvel', 'Mobile'), info.phone.trim())}${row('Email', info.email.trim())}${row(T('Pagamento', 'Payment'), payName)}
-      </section></div>`;
+      <section class="review-block"><h3>${T('Os seus dados', 'Your details')} ${edit}</h3>
+        ${row(T('Nome', 'Name'), info.name.trim())}
+      </section>
+      <p class="drawer-note">${T('Ao continuar, abre-se o WhatsApp com esta encomenda já escrita. Só tem de a enviar.', 'When you continue, WhatsApp opens with this order already written. You only need to send it.')}</p></div>`;
     $('#dfoot').innerHTML =
       `<div class="tot"><span>Subtotal</span><span>${eur(t.sub)}</span></div>
        <div class="tot"><span>${mode === 'pickup' ? T('Recolha', 'Pick-up') : T('Entrega', 'Delivery')}</span><span>${t.fee ? eur(t.fee) : T('Grátis', 'Free')}</span></div>
        <div class="tot big"><span>Total</span><span id="totVal">${eur(t.tot)}</span></div>
-       <div class="foot-actions"><button type="button" class="btn btn-olive btn-block" id="checkout">${T('Confirmar e pagar', 'Confirm and pay')} · ${eur(t.tot)}</button>
+       <div class="foot-actions"><a class="btn btn-olive btn-block btn-wa" id="checkout" href="${esc(orderUrl())}" target="_blank" rel="noopener">${T('Enviar pelo WhatsApp', 'Send on WhatsApp')} · ${eur(t.tot)}</a>
        <button type="button" class="link" data-back>${T('Voltar aos dados', 'Back to the details')}</button></div>`;
   }
 
@@ -468,8 +462,6 @@
     }
     if (mode === 'pickup' && !point) e.point = T('Escolha o local de recolha.', 'Choose where to collect it.');
     if (!info.name.trim()) e.name = T('Indique o seu nome.', 'Enter your name.');
-    if (info.phone.replace(/\D/g, '').length < 9) e.phone = T('Indique um número de telemóvel.', 'Enter a mobile number.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(info.email.trim())) e.email = T('Indique um email válido.', 'Enter a valid email.');
     return e;
   }
 
@@ -499,16 +491,37 @@
     $('#cartTitle').focus();
   }
 
-  function checkout() {
-    // Simulated payment: nothing is sent or charged.
+  // The order as a WhatsApp message, in the page's language.
+  const WA_NUMBER = '351910523903';
+  function orderText() {
     const t = totals();
-    const msg = { mbway: T('Enviámos um pedido MB WAY', 'We sent an MB WAY request'), mb: T('Gerámos a referência Multibanco', 'We generated the Multibanco reference'), card: T('Pagamento com cartão', 'Card payment') }[payNow()];
-    const when = fmtDate(DATES[day]);
     const pc = info.postcode.trim().replace(/^(\d{4})(\d{3})$/, '$1-$2');
-    const where = mode === 'home'
-      ? T(`Entrega em ${info.street.trim()}, ${pc} ${info.city.trim()}, ${when}.`, `Delivery to ${info.street.trim()}, ${pc} ${info.city.trim()}, ${when}.`)
-      : T(`Recolha em ${L(PICKUPS.find(p => p.id === point).n)}, ${when}. Combinamos a hora por mensagem.`, `Pick-up at ${L(PICKUPS.find(p => p.id === point).n)}, ${when}. We will arrange the time by message.`);
-    $('#doneP').textContent = T(`${msg} de ${eur(t.tot)}. ${where}`, `${msg} for ${eur(t.tot)}. ${where}`);
+    const when = fmtDate(DATES[day]);
+    const lines = [T('Olá! Gostaria de encomendar:', 'Hello! I would like to order:'), ''];
+    cart.forEach(l => {
+      lines.push(`• ${l.q} × Ubolo ${L(SIZES[l.s].name).toLowerCase()} (${L(SIZES[l.s].slices)}), ${eur(l.p * l.q)}`);
+      lines.push(`   ${boxName(l.b)} · ${l.f ? T('Recheio: ', 'Filling: ') + fillName(l.f).toLowerCase() : T('Sem recheio', 'No filling')}`);
+      if (l.g) lines.push(`   ${T('Para oferecer', 'Gift')}${l.m ? `, ${T('cartão', 'card')}: «${l.m}»` : ''}`);
+    });
+    lines.push('');
+    if (mode === 'home') {
+      const z = ZONES.find(x => x.id === zone);
+      lines.push(`${T('Entrega', 'Delivery')}: ${info.street.trim()}, ${pc} ${info.city.trim()} (${L(z.n)}, ${z.fee ? eur(z.fee) : T('grátis', 'free')})`);
+      if (info.notes.trim()) lines.push(`${T('Indicações', 'Notes')}: ${info.notes.trim()}`);
+      lines.push(`${T('Dia de entrega', 'Delivery day')}: ${when}`);
+    } else {
+      lines.push(`${T('Recolha', 'Pick-up')}: ${L(PICKUPS.find(p => p.id === point).n)}`);
+      lines.push(`${T('Dia de recolha', 'Pick-up day')}: ${when}`);
+    }
+    lines.push(`Total: ${eur(t.tot)}`, '', `${T('Nome', 'Name')}: ${info.name.trim()}`);
+    return lines.join('\n');
+  }
+  const orderUrl = () => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(orderText())}`;
+
+  // WhatsApp opens in a new tab or the app; here, a note that the message still has to be sent.
+  function checkout() {
+    $('#doneP').textContent = T('Abrimos o WhatsApp com a sua encomenda já escrita. Envie a mensagem e respondemos a confirmar a disponibilidade e o pagamento.', 'We opened WhatsApp with your order already written. Send the message and we will reply to confirm availability and payment.');
+    $('#doneAgain').href = orderUrl();
     $('#dlg-done').showModal();
   }
 
@@ -637,12 +650,13 @@
     else if (t.id === 'zone') { zone = t.value; if (zone) delete errors.zone; renderCart(); $('#zone').focus(); }
     else if (t.name === 'point') { point = t.value; delete errors.point; renderCart(); $(`input[name="point"][value="${point}"]`).focus(); }
     else if (t.id === 'day') { day = +t.value; }
-    else if (t.name === 'pay') { pay = t.value; }
   });
 
   document.addEventListener('click', e => {
     const a = e.target.closest('a#emptyGo');
     if (a) { openCart(false); return; }
+    // The link itself opens WhatsApp; the dialog only reminds to send the message.
+    if (e.target.closest('a#checkout')) { setTimeout(checkout, 0); return; }
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.lang) { lang = b.dataset.lang; store.set('ubolo-lang', lang); applyLang(); }
@@ -667,7 +681,6 @@
     else if (b.id === 'closeCart') openCart(false);
     else if (b.id === 'toReview') toReview();
     else if (b.dataset.back !== undefined) { stage = 'details'; renderCart(); const f = $('input[name="mode"]:checked') || $('input[name="mode"]'); if (f) f.focus(); }
-    else if (b.id === 'checkout') checkout();
     else if (b.id === 'doneOk') { $('#dlg-done').close(); cart = []; errors = {}; stage = 'details'; save(); renderCart(); openCart(false); }
   });
 
