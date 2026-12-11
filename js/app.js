@@ -336,6 +336,7 @@
     stage = 'details';
     save(); renderCart(); openCart(true);
     announce(T('Adicionado ao carrinho.', 'Added to the cart.'));
+    track('Añadir al carrito', { tamaño: SIZES[size].name[0], relleno: f ? FILLS.find(x => x[0] === f)[1][0] : 'sin relleno', caja: boxOf(box).label, regalo: gift ? 'sí' : 'no', precio: price() });
   }
 
   /* ---------- Cart ---------- */
@@ -682,6 +683,29 @@
     else if (b.dataset.back !== undefined) { stage = 'details'; renderCart(); const f = $('input[name="mode"]:checked') || $('input[name="mode"]'); if (f) f.focus(); }
     else if (b.id === 'doneOk') { $('#dlg-done').close(); cart = []; errors = {}; stage = 'details'; save(); renderCart(); openCart(false); }
   });
+
+  /* ---------- Analytics (Umami, cookieless). The script only counts on the live domains. ---------- */
+  function track(name, data) { try { if (window.umami) window.umami.track(name, data); } catch (err) { /* never block the page */ } }
+  // One listener, in the capture phase, before the page's own handlers change anything.
+  document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('a, button, label, #teresaMedia');
+    if (!el) return;
+    if (el.id === 'heroGo') track('Encomendar', { desde: 'portada' });
+    else if (el.id === 'orderGo' && !configOpen) track('Encomendar', { desde: 'colección' });
+    else if (el.id === 'mgo') track('Encomendar', { desde: 'barra móvil' });
+    else if (el.id === 'giftGo') track('Para oferecer');
+    else if (el.id === 'openCart') track('Abrir carrito', { bolos: count() });
+    else if (el.id === 'toReview') track('Revisar pedido');
+    else if (el.id === 'checkout') { const t = totals(); track('Enviar pedido por WhatsApp', { total: t.tot, bolos: count(), entrega: mode === 'home' ? 'entrega' : 'recogida' }); }
+    else if (el.id === 'doneAgain') track('Reabrir WhatsApp del pedido');
+    else if (el.dataset.wa) track('WhatsApp contacto', { desde: el.id === 'waFloat' ? 'botón flotante' : el.closest('footer') ? 'pie' : el.dataset.wa === 'waEvents' ? 'eventos' : el.dataset.wa === 'waSpecial' ? 'ediciones especiales' : 'preguntas' });
+    else if (el.matches('a[href^="mailto:"]')) track('Email', { desde: el.closest('footer') ? 'pie' : 'preguntas' });
+    else if (el.matches('a[href*="instagram.com"]')) track('Instagram', { desde: el.closest('footer') ? 'pie' : el.closest('.insta-strip') ? 'foto' : el.closest('#opinioes') ? 'opinión' : 'sección' });
+    else if (el.id === 'revPrev' || el.id === 'revNext') track('Carrusel de opiniones');
+    else if (el.dataset.lang) track('Idioma', { idioma: el.dataset.lang });
+    else if ((el.id === 'prepPlay' || el.id === 'teresaMedia') && !$('#teresaMedia').classList.contains('playing')) track('Ver vídeo de Teresa');
+  }, true);
+  document.addEventListener('change', e => { if (e.target.name === 'box') track('Elegir caja', { caja: boxOf(e.target.value).label }); });
 
   // Hero «Encomendar»: go to the configurator and put the focus on the size, the first choice.
   $('#heroGo').addEventListener('click', e => {
